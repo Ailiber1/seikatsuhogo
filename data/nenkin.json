@@ -34,6 +34,18 @@
       "src": "次官通知 第8の3の(2)のアの(ア)",
       "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta8431&dataType=1&pageNo=1",
       "file": "jikan_tsuchi_dai8_source.html"
+    },
+    "juto": {
+      "text": "保護の種類は、その収入充当額を、原則として、第1に衣食等の生活費に、第2に住宅費に、第3に教育費及び高等学校等への就学に必要な経費に、以下介護、医療、出産、生業(高等学校等への就学に必要な経費を除く。)、葬祭に必要な経費の順に充当させ、その不足する費用に対応してこれを定めること。",
+      "src": "次官通知 第10（保護の決定）",
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta8431&dataType=1&pageNo=1",
+      "file": "jikan_tsuchi_dai8_source.html"
+    },
+    "todoke": {
+      "text": "被保護者は、収入、支出その他生計の状況について変動があつたとき、又は居住地若しくは世帯の構成に異動があつたときは、すみやかに、保護の実施機関又は福祉事務所長にその旨を届け出なければならない。",
+      "src": "生活保護法 第61条（届出の義務）",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000144",
+      "file": "yatte_law.json"
     }
   },
   "examples": [

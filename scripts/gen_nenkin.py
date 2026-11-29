@@ -52,7 +52,7 @@ for k, q in Q.items():
     K = k.upper()
     rep["Q_" + K], rep["U_" + K], rep["S_" + K] = q["text"], q["url"].replace("&", "&amp;"), q["src"]
 for i, r in enumerate(rows):
-    for f, v in (("NM", r["nm"]), ("LIFE", yen(r["life"])), ("LIM", yen(r["lim"])), ("M", yen(r["M"])), ("GAP5", yen(r["M"] - 50000))):
+    for f, v in (("NM", r["nm"]), ("LV", r["lvName"]),("LIFE", yen(r["life"])), ("LIM", yen(r["lim"])), ("M", yen(r["M"])), ("GAP5", yen(r["M"] - 50000))):
         rep[f"E{i}_{f}"] = v
 
 def fill(t):

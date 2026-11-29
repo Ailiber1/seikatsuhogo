@@ -64,6 +64,8 @@ YouTubeチャンネル「リベル_Liber」の生活保護配信で使う、解�
 | `teishi.html` | ツール | 止まるラインしらべ（市区町村・人数・年齢を選ぶと、働いた給料が月いくらに届くと保護が必要なくなる目安かが出る。家賃・天引きの入力、今月の給料を入れた保護費と手元の合計。`scripts/gen_teishi.py` が生成） | [/teishi.html](https://ailiber1.github.io/seikatsuhogo/teishi.html) |
 | `kuruma-setsumei.html` | 解説 | 生活保護でも、車は持てる？（原則は持てない・例外は通勤4つの場合／通院5つの条件／失業中の処分保留・壊れたときの買い替え4つの条件と事前の承認。引用は課長通知 問（第3の9）（第3の9の2）（第3の12）（第3の23）。`scripts/gen_kuruma.py` が生成） | [/kuruma-setsumei.html](https://ailiber1.github.io/seikatsuhogo/kuruma-setsumei.html) |
 | `kuruma.html` | ツール | 車は持てる？しらべ（車の使い道と事情を選ぶと、条件の一覧が原文つきで出て、当てはまるものに印をつけて満たしているか確かめられる。`scripts/gen_kuruma.py` が生成） | [/kuruma.html](https://ailiber1.github.io/seikatsuhogo/kuruma.html) |
+| `nenkin-setsumei.html` | 解説 | 年金を月7万円もらっても、生活保護に負ける？（老齢基礎年金の満額 月70,608円と40年納付・65〜69歳ひとりの生活扶助68,850〜76,880円でほぼ互角・差がつくのは家賃と医療費（本人負担なし）・年金は全額が収入として差し引かれ足りない分を受けられる。`scripts/gen_nenkin.py` が生成、`scripts/verify_nenkin.py` で照合） | [/nenkin-setsumei.html](https://ailiber1.github.io/seikatsuhogo/nenkin-setsumei.html) |
+| `nenkin.html` | ツール | 年金と生活保護くらべ（市区町村・世帯・年齢と年金の月額を入れると、最低生活費とくらべた勝ち負けと、足りない分の月額。家賃は上限・実際の額・持ち家を選べる。`scripts/gen_nenkin.py` が生成） | [/nenkin.html](https://ailiber1.github.io/seikatsuhogo/nenkin.html) |
 | `database.rules.json` / `firebase.json` / `.firebaserc` | 設定 | 暇人スキャンと抜け出せない理由アンケートの保存先（Firebase Realtime Database）の書き込みルール | — |
 | `data/` | データ | ページに埋め込む元データ（JSON） | — |
 | `scripts/` | スクリプト | 公的資料からデータを作り、ページを生成する | — |
@@ -102,6 +104,7 @@ YouTubeチャンネル「リベル_Liber」の生活保護配信で使う、解�
 | `kijunbukai63_shiryo1_source.pdf` / `kijunbukai63_shidai_source.pdf` | 第63回 社会保障審議会生活保護基準部会（2026年11月5日）資料1と議事次第 | https://www.mhlw.go.jp/stf/newpage_77177.html |
 | `jikan_tsuchi_dai9_source.html` / `kacho_tsuchi_dai9_source.html` / `seikatsuhogo_page_source.html` | 次官通知 第9、課長通知 第9（問1〜問3）、厚労省「生活保護を申請したい方へ」の写し（2026年11月2日取得） | 厚労省 |
 | `research_keywords.json` | 他のチャンネルの伸びているタイトルを調べるときの検索語と参考チャンネル（`/seiho-week` の下調べ用） | ユーザーが挙げた参考チャンネルと、2026年10月12日に使った検索語 |
+| `nenkin.json` | 年金と生活保護のくらべの引用（年金の満額・40年納付・保護費＝最低生活費−収入・医療扶助の本人負担なし・年金は実際の受給額を認定）と例の地域 | 厚労省「令和8年度の年金額改定」（写し `nenkin_kaitei_r8_source.html`）、日本年金機構「年金給付～第一部～」令和8年度（写し `nenkin_kyufu2026_source.pdf`）、厚労省「生活保護制度」（写し `mhlw_seikatsuhogo_seido_source.html`）、次官通知 第8（写し `jikan_tsuchi_dai8_source.html`） |
 | `kijun_r8.json` | 生活扶助の第1類・第2類・逓減率・特例加算と、照合用のモデル世帯9類型 | 厚労省「生活扶助基準額の算出方法（令和8年4月）」＋第55回生活保護基準部会 資料4 |
 | `chiiki.json` | 地域で差が出る負担: 消費者物価地域差指数（都道府県・都市）、家計調査の電気・ガス・灯油・上下水道・ガソリン（52都市）、冬季加算の額と地区（告示）、全1,741市区町村の燃やすごみが有料か | 総務省「消費者物価地域差指数 2025年」（写し `chiikisa_2025_source.pdf`）、家計調査 品目別ランキング 2023〜2025年平均（写し `kakei_rank14_2023-2025_source.xlsx`）、保護の基準（昭和38年厚生省告示第158号・2026年10月1日適用）、環境省 一般廃棄物処理実態調査 令和5年度（66MBのため写しは置かず、URLは `scripts/extract_chiiki.py`） |
 | `gomi_bag.json` | 燃やすごみが有料の22都市と北見市の、指定袋1枚の値段と、生活保護の世帯の減免（公式ページで確かめられたものだけ） | 各市の公式ページ（那覇市だけは民間サイト）、旭川市 資料3（写し `asahikawa_genmen_2025_source.pdf`） |
@@ -155,6 +158,8 @@ YouTubeチャンネル「リベル_Liber」の生活保護配信で使う、解�
 | `verify_teishi.py` | 引用が条文・実施要領の原本にそのままあるか、計算が貯金の境目しらべ・給料いくら残るしらべと同じか、止まる目安が1円ずつ数えた値と一致するか（240世帯・目安以上はずっと保護費0）、解説の金額が独立計算と合うかを確かめる |
 | `gen_kuruma.py` | `data/kuruma.json` から、車の解説（引用を差し込み）とツール（データを埋め込み）を生成する |
 | `verify_kuruma.py` | 引用が実施要領の原本PDF・厚労省ページの写しにそのままあるか、条件の数と番号（通勤4つ・通院5つ×2・買い替え4つ）が原本と合うか、ツールの埋め込みデータが `data/kuruma.json` と同じかを確かめる |
+| `gen_nenkin.py` | `data/nenkin.json`・級地・基準額・家賃の上限を `nenkin-setsumei.template.html` と `nenkin.template.html` に埋め込んで、年金と生活保護のくらべの解説とツールを生成する（計算と共通の見た目は `teishi.template.html` から取る） |
+| `verify_nenkin.py` | 引用が原本の写しにそのままあるか、ツールの計算が止まるラインしらべと同じか、モデル世帯（高齢単身65歳・75歳）と1円単位で一致するか、資料の金額が計算し直した額と合うかを確かめる |
 | `verify_hogohi.py` | `hogohi.html` の計算式を node で動かし、資料4のモデル世帯54通りと1円単位で一致するか確かめる |
 | `xlsx_read.py` | openpyxl なしで xlsx を読む（ふりがなは除く） |
 | `extract_nukedasenai.py` | 被保護者調査の表の写しから `data/nukedasenai.json` を作る（見出しの並び、理由の和と総数、年齢・期間の和が合うかを確かめる） |

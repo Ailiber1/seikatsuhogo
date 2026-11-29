@@ -1,0 +1,57 @@
+{
+  "note": "年金と生活保護のくらべ（nenkin-setsumei.html / nenkin.html）で使う原文と数字。引用は原本からそのまま。scripts/verify_nenkin.py が原本の写しに入っているか確かめる。確認日 2026-11-29",
+  "checked": "2026-11-29",
+  "mangaku": 70608,
+  "mangaku_old": 70408,
+  "quotes": {
+    "mangaku": {
+      "text": "昭和31年４月２日以降生まれの者は70,608円（老齢基礎年金（満額）：１人分）",
+      "src": "厚生労働省「令和8年度の年金額改定についてお知らせします」",
+      "url": "https://www.mhlw.go.jp/stf/newpage_71570.html",
+      "file": "nenkin_kaitei_r8_source.html"
+    },
+    "yonju": {
+      "text": "20歳～60歳までの40年間、国民年金保険料を納付",
+      "src": "日本年金機構「年金給付～第一部～」（令和8年度 研修資料）老齢基礎年金",
+      "url": "https://www.nenkin.go.jp/service/riyoushabetsu/nenkiniin/kenshu/1.files/kyufu2026_01.pdf",
+      "file": "nenkin_kyufu2026_source.pdf",
+      "after": "→ 満額の老齢基礎年金を受けられる。"
+    },
+    "sagaku": {
+      "text": "厚生労働大臣が定める基準に基づく最低生活費から収入（年金や就労収入等）を引いた額を保護費として毎月支給します。",
+      "src": "厚生労働省「生活保護制度」",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatuhogo/index.html",
+      "file": "mhlw_seikatsuhogo_seido_source.html"
+    },
+    "iryo": {
+      "text": "費用は直接医療機関へ支払 (本人負担なし)",
+      "src": "厚生労働省「生活保護制度」保護の種類と内容（医療扶助）",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatuhogo/index.html",
+      "file": "mhlw_seikatsuhogo_seido_source.html"
+    },
+    "nintei": {
+      "text": "恩給、年金、失業保険金その他の公の給付(地方公共団体又はその長が条例又は予算措置により定期的に支給する金銭を含む。)については、その実際の受給額を認定すること。",
+      "src": "次官通知 第8の3の(2)のアの(ア)",
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta8431&dataType=1&pageNo=1",
+      "file": "jikan_tsuchi_dai8_source.html"
+    }
+  },
+  "examples": [
+    [
+      "東京23区",
+      "東京都",
+      "千代田区"
+    ],
+    [
+      "札幌市",
+      "北海道",
+      "札幌市"
+    ],
+    [
+      "四万十市",
+      "高知県",
+      "四万十市"
+    ]
+  ],
+  "example_age": "65～69"
+}

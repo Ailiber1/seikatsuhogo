@@ -12,6 +12,8 @@
 */
 (function () {
   var RELATED = {
+    "nenkin-setsumei.html":    ["nenkin.html", "hogohi.html", "chokin-setsumei.html", "teishi-setsumei.html"],
+    "nenkin.html":             ["nenkin-setsumei.html", "hogohi.html", "chokin.html", "tamerai.html"],
     "kuruma-setsumei.html":    ["kuruma.html", "chokin-setsumei.html", "yatte-setsumei.html", "sodan.html"],
     "kuruma.html":             ["kuruma-setsumei.html", "chokin.html", "yatte-setsumei.html", "sodan.html"],
     "teishi-setsumei.html":    ["teishi.html", "kyuryo.html", "nokoseru-setsumei.html", "nukedasenai-setsumei.html"],

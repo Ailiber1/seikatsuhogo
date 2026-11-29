@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年金と生活保護くらべ</title>
+<meta name="description" content="住んでいる市区町村・世帯・年齢と、年金の月額を入れると、生活保護の最低生活費とくらべて年金が足りるか、足りない分は月いくらかを、国の表で計算します">
+<!--BASECSS-->
+<style>
+/* このツール専用の追加 */
+.chips{margin:8px 0 0}
+.vsrow{margin:10px 0}
+.vsrow .tt{display:flex; justify-content:space-between; gap:8px; font-size:15px; font-weight:700}
+.vsrow .tt span:last-child{font-variant-numeric:tabular-nums}
+.vsrow .tr{height:24px; border-radius:12px; background:var(--line-soft); overflow:hidden; margin-top:3px; display:flex}
+.vsrow .tr i{display:block; height:100%; width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.vsrow .p{background:var(--warn)} .vsrow .l{background:var(--navy)} .vsrow .h{background:var(--ok)}
+.sub2{font-size:14.5px; margin:6px 0 0; padding:8px 12px; background:var(--panel); border-left:4px solid var(--line); border-radius:0 10px 10px 0}
+blockquote{margin:6px 0 4px; padding:8px 12px; background:#fff; border-left:4px solid var(--line); font-size:14.5px; border-radius:0 10px 10px 0}
+.src{font-size:13px; color:var(--sub); margin:0 0 6px} .src a{color:var(--navy)}
+details.opt{margin:6px 0 2px}
+details.opt summary{cursor:pointer; font-size:14px; font-weight:700; color:var(--navy); min-height:40px; display:flex; align-items:center; list-style:none; gap:6px}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary::before{content:"＋"; font-weight:800}
+details.opt[open] summary::before{content:"−"}
+details.opt .hint{font-size:13px; color:var(--sub); margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){ .vsrow .tr i{transition:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="mincho">年金と生活保護くらべ</h1>
+  <p class="lead">住んでいる場所・世帯・年齢と<b>年金の月額</b>を入れると、生活保護の基準（最低生活費）とくらべて、<b>年金で足りるか、足りない分は月いくらか</b>を国の表で計算します。</p>
+  <div class="for-who"><b>このツールは、こういう方へ</b>
+    <ul><li>年金だけで暮らせるか、確かめたい方</li>
+    <li>年金をもらいながら、生活保護を受けられるか知りたい方</li>
+    <li>自分や親の将来の年金で、生活保護とどれくらい差があるか見たい方</li></ul></div>
+
+  <div class="step" id="s1">
+    <h2><span class="n">1</span>住んでいる場所</h2>
+    <div class="row2">
+      <select id="pref" aria-label="都道府県"><option value="">都道府県を選んでください</option></select>
+      <select id="city" disabled aria-label="市区町村"><option value="">市区町村を選んでください</option></select>
+    </div>
+  </div>
+
+  <div class="step off" id="s2">
+    <h2><span class="n">2</span>世帯</h2>
+    <select id="size" disabled aria-label="世帯"><option value="">選んでください</option><option value="1">ひとり暮らし</option><option value="2">夫婦ふたり</option></select>
+  </div>
+
+  <div class="step off" id="s3">
+    <h2><span class="n">3</span>年齢</h2>
+    <div class="ages" id="ages"><p class="hint" style="margin:0">上で世帯を選ぶと、ここに年齢の欄が出ます。</p></div>
+  </div>
+
+  <div class="step off" id="s4">
+    <h2><span class="n">4</span>年金の月額（世帯の合計）</h2>
+    <div class="yen-in"><input type="number" id="pen" inputmode="numeric" min="0" step="1000" placeholder="例 70608" disabled aria-label="年金の月額"><span>円</span></div>
+    <div class="chips" id="chips"></div>
+    <p class="hint">年金は2か月に1回振り込まれます。振り込まれた額の半分が、1か月分です。</p>
+  </div>
+
+  <div id="result" aria-live="polite"></div>
+
+  <div class="foot">
+    <p>この結果は、厚生労働省の公開資料から計算した目安（試算）です。最終的な判断は福祉事務所がします。入力した内容はこの画面の中だけで計算していて、どこにも送信していません。ページが開かれた回数と結果が出た回数だけは、Cookieを使わず、個人を特定しない方法で数えています。</p>
+    <p>計算のしかた：最低生活費＝生活費（生活扶助）＋家賃の上限（住宅扶助）か実際の家賃。保護費の目安＝最低生活費−年金。年金は全額が収入として差し引かれます。生活扶助の計算は「保護費しらべ」と同じです。</p>
+    <p>入っていないもの：冬季加算、介護保険料加算、障害者加算などの各種加算、医療扶助・介護扶助（生活保護では本人負担なし）。年金以外の収入（給料・仕送りなど）や、貯金・持ち家などの受けられる条件も、この計算には入っていません。</p>
+    <p>根拠: <a href="{{U_MANGAKU}}" target="_blank" rel="noopener">{{S_MANGAKU}}</a> ／ <a href="{{U_SAGAKU}}" target="_blank" rel="noopener">{{S_SAGAKU}}</a> ／ <a href="{{U_NINTEI}}" target="_blank" rel="noopener">次官通知 第8</a> ／ <a href="https://www.mhlw.go.jp/content/001152601.pdf" target="_blank" rel="noopener">生活扶助基準額の算出方法（令和8年4月）</a> ／ <a href="https://www.mhlw.go.jp/content/12002000/001662704.pdf" target="_blank" rel="noopener">第55回生活保護基準部会 資料4</a></p>
+    <p>確認日: {{CHECKED}} ／ 個人が作ったもので、行政の公式ツールではありません。法律上の助言でもありません。</p>
+    <p class="credit">作成：<a href="https://www.youtube.com/channel/UCHLF5SOHCHcA-tiVJWGGshA" target="_blank" rel="noopener">リベル_Liber</a>（YouTubeチャンネル）</p>
+  </div>
+</main>
+
+<script>
+const KYUCHI = /*KYUCHI*/;
+const KEIKA = /*KEIKA*/;
+const KIJUN = /*KIJUN*/;
+const JUTAKU = /*JUTAKU*/;
+const MANGAKU = /*MANGAKU*/;
+const AGES = ["60～64","65～69","70～74","75～"];
+const AGE_LABEL = {"60～64":"60〜64歳","65～69":"65〜69歳","70～74":"70〜74歳","75～":"75歳以上"};
+const LV = ["1級地-1","1級地-2","2級地-1","2級地-2","3級地-1","3級地-2"];
+
+/*CALC*/
+
+const $ = id => document.getElementById(id);
+const pref = $('pref'), city = $('city'), size = $('size'), pen = $('pen');
+let rentMode = 'lim', rentVal = '', opened = false;
+const yen = n => n.toLocaleString('ja-JP');
+const toInt = v => Math.max(0, Math.min(9999999, Math.floor(+v || 0)));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+Object.keys(KYUCHI).forEach(p => pref.add(new Option(p, p)));
+
+function buildAges() {
+  const n = +size.value;
+  const prev = [...document.querySelectorAll('.age')].map(s => s.value);
+  if (!n) { $('ages').innerHTML = '<p class="hint" style="margin:0">上で世帯を選ぶと、ここに年齢の欄が出ます。</p>'; return; }
+  $('ages').innerHTML = Array.from({length: n}, (_, i) => `
+    <div><label for="age${i}">${n === 1 ? 'あなた' : (i === 0 ? 'あなた' : '配偶者')}</label>
+    <select class="age" id="age${i}"><option value="">選んでください</option>${AGES.map(a => `<option value="${a}">${AGE_LABEL[a]}</option>`).join('')}</select></div>`).join('');
+  document.querySelectorAll('.age').forEach((s, i) => { if (prev[i]) s.value = prev[i]; s.addEventListener('change', refresh); });
+}
+function buildChips() {
+  const n = +size.value || 1;
+  const list = [[MANGAKU * n, n === 1 ? '満額 ' + yen(MANGAKU) + '円' : '満額2人分 ' + yen(MANGAKU * 2) + '円'], [50000 * n, yen(50000 * n) + '円'], [30000 * n, yen(30000 * n) + '円']];
+  $('chips').innerHTML = '<div class="chips">' + list.map(([v, t]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${pen.value === String(v)}">${t}</button>`).join('') + '</div>';
+  $('chips').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { pen.value = b.dataset.v; refresh(); }));
+}
+
+const setStep = (el, on, done) => { el.classList.toggle('off', !on); el.classList.toggle('done', !!done); };
+
+function refresh() {
+  const ages = [...document.querySelectorAll('.age')].map(s => s.value);
+  const agesDone = ages.length > 0 && ages.every(Boolean);
+  city.disabled = !pref.value;
+  size.disabled = !city.value;
+  document.querySelectorAll('.age').forEach(s => s.disabled = !size.value);
+  pen.disabled = !agesDone;
+  setStep($('s1'), true, city.value);
+  setStep($('s2'), !size.disabled, size.value);
+  setStep($('s3'), !!size.value, agesDone);
+  setStep($('s4'), agesDone, agesDone && pen.value !== '');
+  $('chips').querySelectorAll('.chip').forEach(b => { b.disabled = !agesDone; b.setAttribute('aria-pressed', pen.value === b.dataset.v); });
+  render(ages, agesDone);
+}
+
+function render(ages, agesDone) {
+  const out = $('result');
+  if (!city.value) {
+    out.innerHTML = `<div class="guide">上の <b>1〜4</b> を選ぶと、ここに<br><b>年金と生活保護の勝ち負け</b>と、<b>足りない分が月いくらか</b>が出ます。</div>`;
+    return;
+  }
+  if (!agesDone || pen.value === '') {
+    out.innerHTML = `<div class="guide">あと少しです。<b>${!size.value ? '世帯' : !agesDone ? '年齢' : '年金の月額'}</b>を${!agesDone || !size.value ? '選んで' : '入れて'}ください。</div>`;
+    return;
+  }
+  if (window.gcUse) gcUse('年金と生活保護くらべ');
+  const [name, lvs] = city.value.split('|');
+  const lv = +lvs, n = ages.length;
+  const life = calcKijun(ages, lv, true, KIJUN, KEIKA).total;
+  const lim = jutakuLimit(JUTAKU, pref.value, name, lv, n);
+  const p = toInt(pen.value);
+  const rent = rentMode === 'own' ? 0 : rentMode === 'real' && rentVal !== '' ? Math.min(toInt(rentVal), lim) : lim;
+  const M = life + rent, gap = M - p, scale = Math.max(p, M) * 1.04;
+  const rentLabel = rentMode === 'own' ? '持ち家（家賃なし）' : rentMode === 'real' && rentVal !== '' ? '家賃（実際の額・上限まで）' : '家賃の上限';
+  const lifeGap = life - p;
+  out.innerHTML = `<div class="res">
+    <div class="verdict">
+      <p class="place"><b>${esc(pref.value)} ${esc(name)}</b>（${LV[lv]}）／ ${n === 1 ? 'ひとり暮らし' : '夫婦ふたり'}・${ages.map(a => AGE_LABEL[a]).join('と')}</p>
+      <div class="k">${gap > 0 ? '年金で足りない分（生活保護で出る目安・試算）' : '年金は、生活保護の基準を上回っています'}</div>
+      <p class="amount">${gap > 0 ? `月 <b>${yen(gap)}</b> 円` : `月 <b>${yen(-gap)}</b> 円 多い`}</p>
+      <p class="calc">最低生活費 <b>${yen(M)}円</b>（生活費 ${yen(life)}円＋${rentLabel} ${yen(rent)}円）− 年金 <b>${yen(p)}円</b></p>
+      <div class="vsrow"><div class="tt"><span>年金</span><span>${yen(p)}円</span></div><div class="tr"><i class="p" style="width:0" data-w="${p / scale * 100}"></i></div></div>
+      <div class="vsrow"><div class="tt"><span>生活保護の基準</span><span>${yen(M)}円</span></div><div class="tr"><i class="l" style="width:0" data-w="${life / scale * 100}"></i><i class="h" style="width:0" data-w="${rent / scale * 100}"></i></div></div>
+      <div class="legend"><span style="--c:var(--warn)">年金</span><span style="--c:var(--navy)">生活費</span><span style="--c:var(--ok)">家賃</span></div>
+      <p class="sub2">生活費だけでくらべると：${lifeGap > 0 ? `年金の方が <b>月${yen(lifeGap)}円</b> 少ない` : lifeGap < 0 ? `年金の方が <b>月${yen(-lifeGap)}円</b> 多い` : '同じ額'}</p>
+      <details class="opt" id="optRent"${opened ? ' open' : ''}><summary>家賃が ${yen(lim)}円より安い方・持ち家の方</summary>
+        <select id="rentMode" aria-label="家賃の入れ方"><option value="lim"${rentMode === 'lim' ? ' selected' : ''}>家賃の上限で計算する</option><option value="real"${rentMode === 'real' ? ' selected' : ''}>実際の家賃を入れる</option><option value="own"${rentMode === 'own' ? ' selected' : ''}>持ち家（家賃なし）</option></select>
+        <div class="yen-in" style="margin-top:6px${rentMode === 'real' ? '' : ';display:none'}"><input type="number" id="rent" inputmode="numeric" min="0" step="1000" placeholder="例 35000" value="${esc(rentVal)}" aria-label="実際の家賃"><span>円</span></div>
+        <p class="hint">共益費・管理費は除いてください。上限より高い家賃でも、出るのは上限までです。</p></details>
+    </div>
+
+    ${gap > 0 ? `<div class="ans ok"><h3>年金があっても、足りない分は受けられる可能性があります</h3>
+      <p>保護費は、最低生活費から収入（年金など）を引いた額です。年金と保護費を合わせて、最低生活費になります。</p></div>`
+    : `<div class="ans cut"><h3>年金だけで、生活保護の基準に届いています</h3>
+      <p>この計算では、保護費は出ない目安です。冬季加算・介護保険料加算などがある方や、医療費がかかる方は、福祉事務所で確かめてください。</p></div>`}
+
+    <div class="box"><h3>年金は、全額が収入として差し引かれます</h3>
+      <blockquote>{{Q_NINTEI}}</blockquote>
+      <p class="src">出典: <a href="{{U_NINTEI}}" target="_blank" rel="noopener">{{S_NINTEI}}</a></p>
+      <p>働いた給料のように、手元に残る分（基礎控除）はありません。</p></div>
+    <div class="box"><h3>病院代は、生活保護なら本人負担なし</h3>
+      <blockquote>{{Q_IRYO}}</blockquote>
+      <p class="src">出典: <a href="{{U_IRYO}}" target="_blank" rel="noopener">{{S_IRYO}}</a></p>
+      <p>年金で暮らす人は、医療費の自己負担を年金から払います。この差は、上の金額には入っていません。</p></div>
+    <div class="box warn"><h3>受けるには、ほかの条件もあります</h3><ul>
+      <li>貯金・持ち物の条件 → <a href="chokin.html">貯金の境目しらべ</a></li>
+      <li>ためらう理由と国の答え → <a href="tamerai.html">ためらう理由チェック</a></li>
+      <li>年金以外の収入（給料など）がある方 → <a href="kyuryo.html">給料いくら残るしらべ</a></li>
+      <li>冬の上乗せ（冬季加算）が入る方は、冬は最低生活費が高くなります → <a href="fuyu.html">冬の上乗せしらべ</a></li></ul></div>
+    <button class="reset" type="button" onclick="resetAll()">最初からやりなおす</button>
+  </div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => out.querySelectorAll('.tr i').forEach(i => i.style.width = i.dataset.w + '%')));
+  $('optRent').addEventListener('toggle', e => { opened = e.target.open; });
+  $('rentMode').addEventListener('change', e => { rentMode = e.target.value; refresh(); });
+  const r = $('rent');
+  if (r) r.addEventListener('change', e => { rentVal = e.target.value; refresh(); });
+}
+
+function resetAll() {
+  pref.value = ''; size.value = ''; pen.value = ''; rentMode = 'lim'; rentVal = ''; opened = false;
+  city.innerHTML = '<option value="">市区町村を選んでください</option>';
+  buildAges(); buildChips(); refresh();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+pref.addEventListener('change', () => {
+  city.innerHTML = '<option value="">市区町村を選んでください</option>';
+  (KYUCHI[pref.value] || []).slice().sort((a, b) => a[0].localeCompare(b[0], 'ja'))
+    .forEach(([nm, lv]) => city.add(new Option(nm, nm + '|' + lv)));
+  size.value = ''; buildAges(); buildChips(); refresh();
+});
+city.addEventListener('change', refresh);
+size.addEventListener('change', () => { buildAges(); buildChips(); refresh(); });
+pen.addEventListener('input', refresh);
+buildChips();
+refresh();
+</script>
+</body>
+</html>

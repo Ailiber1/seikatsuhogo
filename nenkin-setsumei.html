@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年金を月7万円もらっても、生活保護に負ける？</title>
+<meta name="description" content="老齢基礎年金の満額（月70,608円）と、生活保護の最低生活費を、国の資料でくらべます。生活費の部分はほぼ互角で、差がつくのは家賃と医療費。年金が足りない分は生活保護で受けられることも、生活保護3年目が説明します">
+<style>
+:root{
+  /* 常に白基調。ダークモードには切り替えない */
+  --ground:#ffffff; --panel:#fafbfc; --ink:#242c36; --sub:#5f6a77;
+  --navy:#2b5d8f; --navy-soft:#eef3f8; --on-navy:#ffffff;
+  --ok:#2a7355; --ok-bg:#f1f7f4; --ng:#a4483c; --ng-bg:#fdf3f1;
+  --warn:#8a6420; --warn-bg:#fdf7ea; --line:#e2e7ec; --line-soft:#f0f3f6;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{background:var(--ground); color:var(--ink); margin:0;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Meiryo",system-ui,sans-serif;
+  font-size:17px; line-height:1.8; -webkit-text-size-adjust:100%}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+.num{font-variant-numeric:tabular-nums}
+.nb{display:inline-block}
+h1,.conclusion p,.ch h2,.for-who li,.cta,.card b{word-break:auto-phrase}
+.wrap{max-width:720px; margin:0 auto; padding:26px 16px 44px}
+h1{font-size:clamp(26px,6vw,36px); line-height:1.4; margin:0 0 12px; color:var(--navy); text-wrap:balance}
+h1 small{display:block; font-size:.55em; color:var(--sub); font-weight:600; margin-top:4px}
+.for-who{background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:12px 16px; margin-bottom:16px; font-size:16.5px}
+.for-who b{color:var(--navy)} .for-who ul{margin:4px 0 0; padding-left:1.2em}
+.conclusion{border:2px solid var(--navy); border-radius:14px; padding:16px; margin-bottom:10px; background:#fff}
+.conclusion .k{font-size:14.5px; font-weight:700; color:var(--sub)}
+.conclusion p{margin:4px 0 0; font-size:18px; font-weight:700; line-height:1.6}
+.conclusion b{color:var(--navy)}
+.cta{display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; color:var(--navy); background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:11px 14px; margin:12px 0 22px; font-weight:700; font-size:16.5px; min-height:48px}
+.cta span:last-child{flex:none}
+section.ch{margin:30px 0 8px}
+.ch h2{display:flex; align-items:center; gap:10px; font-size:clamp(19px,4.6vw,23px); line-height:1.45; margin:0 0 12px; color:var(--navy)}
+.ch h2 .b{flex:none; width:34px; height:34px; border-radius:50%; border:2px solid var(--navy); display:grid; place-items:center; font-size:16.5px; font-family:system-ui,sans-serif}
+.ch p{margin:0 0 12px}
+.ch a{color:var(--navy); font-weight:700}
+blockquote{margin:10px 0 4px; padding:10px 14px; background:var(--panel); border-left:4px solid var(--line); font-size:16px; border-radius:0 10px 10px 0}
+.src{font-size:14.5px; color:var(--sub); margin:0 0 8px} .src a{color:var(--navy); font-weight:400}
+.easy{background:var(--ok-bg); border-left:4px solid var(--ok); border-radius:0 10px 10px 0; padding:9px 14px; font-size:16.5px; margin:6px 0 12px}
+.easy b{color:var(--ok)}
+.note{font-size:14.5px; color:var(--sub); margin:4px 0 12px}
+.caution{background:var(--warn-bg); border-left:5px solid var(--warn); border-radius:0 11px 11px 0; padding:10px 14px; margin:8px 0 12px}
+.caution b{color:var(--warn)}
+.card{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:#fff}
+.card .mk{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:14px}
+.card .mk.y{background:var(--ok-bg); color:var(--ok)} .card .mk.q{background:var(--warn-bg); color:var(--warn)}
+.card b{display:block; font-size:16.5px} .card small{color:var(--sub); font-size:14.5px; line-height:1.55; display:block}
+.sum h3{font-size:16px; margin:14px 0 6px; color:var(--navy)}
+.fade{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+.fade.in{opacity:1; transform:none}
+.foot{margin-top:28px; font-size:14.5px; color:var(--sub); border-top:1px solid var(--line); padding-top:14px}
+.foot h3{font-size:15px; color:var(--ink); margin:12px 0 4px}
+.foot ul{margin:0; padding-left:1.2em} .foot a{color:var(--navy); word-break:break-all}
+.foot .credit{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); text-align:center; font-size:14px; font-weight:700; color:var(--ink)}
+@media (prefers-reduced-motion:reduce){ .fade{opacity:1; transform:none; transition:none} }
+</style>
+<style>
+/* この資料専用の追加 */
+.big{border:1.5px solid var(--navy); border-radius:14px; padding:14px 16px; background:#fff; margin:8px 0 12px; text-align:center}
+.big .cap{font-size:15px; font-weight:700; color:var(--sub); margin:0}
+.big .val{font-size:clamp(40px,11vw,58px); font-weight:800; color:var(--navy); line-height:1.2; font-variant-numeric:tabular-nums}
+.big .val small{font-size:.4em; color:var(--ink); font-weight:700}
+.big .sub{font-size:14.5px; color:var(--sub); margin:2px 0 0}
+.vs{border:1.5px solid var(--navy); border-radius:14px; padding:14px; background:#fff; margin:8px 0 12px}
+.seg{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg button{font:inherit; font-size:15px; font-weight:700; min-height:48px; border:2px solid var(--line); border-radius:11px; background:#fff; color:var(--sub); cursor:pointer; padding:4px; line-height:1.35}
+.seg button[aria-pressed=true]{border-color:var(--navy); background:var(--navy-soft); color:var(--navy)}
+.vs .lv{font-size:14px; color:var(--sub); margin:2px 0 8px}
+.row{margin:10px 0}
+.row .tt{display:flex; justify-content:space-between; gap:8px; font-size:15.5px; font-weight:700}
+.row .tt span:last-child{font-variant-numeric:tabular-nums}
+.row .tr{position:relative; height:26px; border-radius:13px; background:var(--line-soft); overflow:hidden; margin-top:3px; display:flex}
+.row .tr i{display:block; height:100%; width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.row .p{background:var(--warn)} .row .l{background:var(--navy)} .row .h{background:var(--ok)}
+.lg{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:14px; color:var(--sub); margin-top:4px}
+.lg span::before{content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--c)}
+.judge{margin:10px 0 0; padding:10px 14px; border-radius:0 11px 11px 0; border-left:5px solid var(--c); background:var(--bg); font-size:16.5px; font-weight:700}
+.judge b{color:var(--c); font-size:1.1em}
+.judge.win{--c:var(--ok); --bg:var(--ok-bg)} .judge.lose{--c:var(--ng); --bg:var(--ng-bg)}
+table.t3{width:100%; border-collapse:collapse; font-size:15px; margin:6px 0 12px; background:#fff}
+.t3 th,.t3 td{padding:7px 6px; border-bottom:1px solid var(--line); text-align:left}
+.t3 td.r{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+.t3 thead th{font-size:13px; color:var(--sub)}
+.t3 td.g{font-weight:800; color:var(--ok)}
+@media (prefers-reduced-motion:reduce){ .row .tr i{transition:none} }
+</style>
+<script>
+/* URLの後ろの ?… は付けず、ページの場所だけで数える（同じページが別々に数えられないように） */
+window.goatcounter = {path: function () { return location.pathname; }};
+</script>
+<script data-goatcounter="https://liber-seiho.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<script>
+/* ツールで結果が出たときに1回だけ「利用/ツール名」を数える。入力した内容は送らない */
+window.gcUse = function (name) {
+  window.gcUse.done = window.gcUse.done || {};
+  if (window.gcUse.done[name]) return;
+  window.gcUse.done[name] = true;
+  var tries = 0;
+  (function send() {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({path: '利用/' + name, title: name, event: true});
+    } else if (tries++ < 20) {
+      setTimeout(send, 500);
+    }
+  })();
+};
+</script>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="mincho"><span class="nb">年金を月7万円もらっても、</span><span class="nb">生活保護に負ける？</span><small><span class="nb">年金と生活保護を、</span><span class="nb">国の数字でくらべる</span></small></h1>
+  <div class="for-who"><b>このページは、こういう方へ</b>
+    <ul><li>年金だけで<span class="nb">暮らせるか不安な方</span></li>
+    <li>年金を払っているけれど、<span class="nb">将来がいくらになるか気になる方</span></li>
+    <li>年金をもらいながら、<span class="nb">生活保護を受けられるのか知りたい方</span></li></ul></div>
+
+  <div class="conclusion"><div class="k">結論</div>
+    <p><b>生活費の部分だけなら、ほぼ互角</b>です。<span class="nb">年金の満額は月<b class="num">70,608円</b>、</span><span class="nb">生活保護の生活費は65歳ひとりで月<b class="num">68,850〜76,880円</b>。</span><br><b>差がつくのは、家賃と医療費</b>です。年金が足りなければ、<b>足りない分を生活保護で受けられます</b>。</p></div>
+  <a class="cta" href="nenkin.html"><span>住んでいる所と年金の額を入れると、勝ち負けと足りない分が分かる（年金と生活保護くらべ）</span><span>→</span></a>
+
+  <section class="ch fade">
+    <h2><span class="b">1</span>年金の満額は、月70,608円</h2>
+    <p>国民年金（老齢基礎年金）の、今年度（令和8年度）の満額です。</p>
+    <div class="big"><p class="cap">老齢基礎年金の満額（1人分・月額）</p><div class="val"><span id="cnt" data-to="70608">0</span><small>円</small></div><p class="sub">昭和31年4月2日以降生まれの方</p></div>
+    <blockquote>昭和31年４月２日以降生まれの者は70,608円（老齢基礎年金（満額）：１人分）</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/stf/newpage_71570.html" target="_blank" rel="noopener">厚生労働省「令和8年度の年金額改定についてお知らせします」</a></p>
+    <p>ただし、満額をもらえるのは、<b>40年間1か月も欠かさず払った人</b>です。</p>
+    <blockquote>20歳～60歳までの40年間、国民年金保険料を納付<br>→ 満額の老齢基礎年金を受けられる。</blockquote>
+    <p class="src">出典: <a href="https://www.nenkin.go.jp/service/riyoushabetsu/nenkiniin/kenshu/1.files/kyufu2026_01.pdf" target="_blank" rel="noopener">日本年金機構「年金給付～第一部～」（令和8年度 研修資料）老齢基礎年金</a></p>
+    <div class="easy"><b>やさしく言うと：</b>20歳から60歳まで、ずっと払い続けて、やっと月7万円ちょっと。<b>払っていない月がある人は、そのぶん減ります。</b></div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">2</span>生活費だけなら、ほぼ互角</h2>
+    <p>生活保護の生活費（生活扶助）は、住む場所と年齢で決まります。65〜69歳のひとり暮らしで月<b>68,850〜76,880円</b>、75歳以上で月<b>63,400〜71,900円</b>。<b>年金の満額より少ない地域もあります。</b></p>
+    <div class="vs">
+      <div class="seg" role="group" aria-label="地域を切りかえる">
+        <button type="button" data-ex="0" aria-pressed="true">東京23区</button>
+        <button type="button" data-ex="1" aria-pressed="false">札幌市</button>
+        <button type="button" data-ex="2" aria-pressed="false">四万十市</button>
+      </div>
+      <div class="seg two" role="group" aria-label="くらべ方を切りかえる">
+        <button type="button" data-mode="0" aria-pressed="true">生活費だけ</button>
+        <button type="button" data-mode="1" aria-pressed="false">家賃も入れる</button>
+      </div>
+      <p class="lv" id="lv"></p>
+      <div class="row"><div class="tt"><span>年金（満額）</span><span id="vp"></span></div><div class="tr"><i class="p" id="bp"></i></div></div>
+      <div class="row"><div class="tt"><span>生活保護</span><span id="vh"></span></div><div class="tr"><i class="l" id="bl"></i><i class="h" id="bh"></i></div></div>
+      <div class="lg"><span style="--c:var(--warn)">年金</span><span style="--c:var(--navy)">生活費（生活扶助）</span><span style="--c:var(--ok)">家賃の上限（住宅扶助）</span></div>
+      <p class="judge" id="judge"></p>
+    </div>
+    <p class="note">65〜69歳のひとり暮らしの場合。冬の上乗せ（冬季加算）や各種の加算は入れていません。生活費は<a href="hogohi.html">保護費しらべ</a>と同じ計算です。</p>
+    <div class="easy"><b>やさしく言うと：</b>食費・光熱費などの「生活費」どうしなら、<b>年金の満額と生活保護は、だいたい同じくらい</b>。地域によっては、年金の方が多いこともあります。</div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">3</span>差がつくのは、家賃と医療費</h2>
+    <p>生活保護には、生活費とは別に<b>家賃（住宅扶助）</b>が上限まで出ます。そして、<b>病院代は本人が払いません</b>。</p>
+    <blockquote>費用は直接医療機関へ支払 (本人負担なし)</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatuhogo/index.html" target="_blank" rel="noopener">厚生労働省「生活保護制度」保護の種類と内容（医療扶助）</a></p>
+    <table class="t3"><thead><tr><th>65〜69歳<br>ひとり暮らし</th><th class="r">生活費</th><th class="r">家賃の上限</th><th class="r">合計</th></tr></thead><tbody>
+      <tr><td>東京23区</td><td class="r">76,880円</td><td class="r">53,700円</td><td class="r g">130,580円</td></tr>
+      <tr><td>札幌市</td><td class="r">75,350円</td><td class="r">36,000円</td><td class="r g">111,350円</td></tr>
+      <tr><td>四万十市</td><td class="r">68,850円</td><td class="r">29,000円</td><td class="r g">97,850円</td></tr></tbody></table>
+    <div class="easy"><b>やさしく言うと：</b>年金で暮らす人は、<b>家賃も病院代も、年金の中から払います</b>。生活保護は、その2つが別に出る。だから合計でくらべると、年金の満額は生活保護に負けます。</div>
+    <div class="caution"><b>持ち家の方は別です。</b>家賃がかからないので、住宅扶助も出ません。その場合は、2章の「生活費だけ」のくらべ方に近くなります。</div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">4</span>年金をもらいながら、生活保護は受けられる</h2>
+    <p>年金があっても、生活保護を受けられないわけではありません。<b>年金で足りない分</b>が、保護費として出ます。</p>
+    <blockquote>厚生労働大臣が定める基準に基づく最低生活費から収入（年金や就労収入等）を引いた額を保護費として毎月支給します。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatuhogo/index.html" target="_blank" rel="noopener">厚生労働省「生活保護制度」</a></p>
+    <p>ただし、働いた給料と違って、<b>年金は全額が収入として差し引かれます</b>（給料のように、手元に残る分＝基礎控除はありません）。</p>
+    <blockquote>恩給、年金、失業保険金その他の公の給付(地方公共団体又はその長が条例又は予算措置により定期的に支給する金銭を含む。)については、その実際の受給額を認定すること。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/web/t_doc?dataId=00ta8431&amp;dataType=1&amp;pageNo=1" target="_blank" rel="noopener">次官通知 第8の3の(2)のアの(ア)</a>（厚労省 法令等データベース）</p>
+    <div class="easy"><b>やさしく言うと：</b>たとえば札幌市で、65〜69歳のひとり暮らし・年金が月5万円なら、<b>最低生活費 111,350円 − 年金 50,000円 ＝ 月61,350円</b>が保護費の目安（試算）。年金と保護費を合わせて、最低生活費になります。</div>
+    <p>受けるには、年金のほかに<b>貯金や持ち物などの条件</b>もあります → <a href="chokin-setsumei.html">受けられる貯金の境目</a>、<a href="tamerai.html">ためらう理由チェック</a></p>
+  </section>
+  <a class="cta" href="nenkin.html"><span>自分の地域と年金の額で、足りない分を確かめる（年金と生活保護くらべ）</span><span>→</span></a>
+
+  <section class="ch sum fade">
+    <h2><span class="b">✓</span>まとめ</h2>
+    <h3>分かっていること</h3>
+    <div class="card"><span class="mk y">✓</span><div><b>年金の満額は月70,608円</b><small>40年間払い続けた場合。払っていない月があれば減る</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>生活費どうしなら、ほぼ互角</b><small>65〜69歳ひとりの生活扶助は月68,850〜76,880円</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>差がつくのは家賃と医療費</b><small>生活保護は家賃が上限まで出て、病院代は本人負担なし</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>年金で足りない分は、生活保護で受けられる</b><small>年金は全額が収入として差し引かれる</small></div></div>
+    <h3>まだ分からないこと</h3>
+    <div class="card"><span class="mk q">？</span><div><b>自分の年金がいくらになるか</b><small>ねんきん定期便・ねんきんネットで確かめる</small></div></div>
+    <div class="card"><span class="mk q">？</span><div><b>実際に受けられるかどうか</b><small>貯金・持ち家などの条件で変わる。最後は福祉事務所が決める</small></div></div>
+  </section>
+
+  <div class="foot">
+    <h3>根拠資料</h3>
+    <ul>
+      <li><a href="https://www.mhlw.go.jp/stf/newpage_71570.html" target="_blank" rel="noopener">厚生労働省「令和8年度の年金額改定についてお知らせします」</a>：老齢基礎年金の満額</li>
+      <li><a href="https://www.nenkin.go.jp/service/riyoushabetsu/nenkiniin/kenshu/1.files/kyufu2026_01.pdf" target="_blank" rel="noopener">日本年金機構「年金給付～第一部～」（令和8年度 研修資料）老齢基礎年金</a>：満額の条件（40年間の納付）</li>
+      <li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/seikatuhogo/index.html" target="_blank" rel="noopener">厚生労働省「生活保護制度」</a>：保護費＝最低生活費−収入、医療扶助は本人負担なし、年金などをまず活用</li>
+      <li><a href="https://www.mhlw.go.jp/web/t_doc?dataId=00ta8431&amp;dataType=1&amp;pageNo=1" target="_blank" rel="noopener">厚労省「生活保護法による保護の実施要領について」（次官通知）第8</a>：年金は実際の受給額を収入として認定</li>
+      <li><a href="https://www.mhlw.go.jp/content/001152601.pdf" target="_blank" rel="noopener">生活扶助基準額の算出方法（令和8年4月）</a>・<a href="https://www.mhlw.go.jp/content/12002000/001662704.pdf" target="_blank" rel="noopener">第55回生活保護基準部会 資料4</a>：生活扶助の計算（2026年10月からの特例加算を含む）</li>
+      <li>住宅扶助の上限：社援発0414第9号（平成27年）別表（<a href="hogohi.html">保護費しらべ</a>と同じ表）</li>
+    </ul>
+    <h3>読むときの注意</h3>
+    <ul>
+      <li>確認日: 2026年11月29日。生活保護の額は、家で暮らしている人（居宅）の試算です</li>
+      <li>入っていないもの：冬季加算、介護保険料加算、障害者加算などの各種加算。医療扶助・介護扶助は金額にしていません</li>
+      <li>年金は老齢基礎年金（国民年金）の満額でくらべています。厚生年金がある方は、年金の額がもっと多くなります</li>
+      <li>引用は原文のままです。「やさしく言うと」は私の言い換えです</li>
+      <li>個人が作ったもので、行政の公式資料ではありません。個別の判断は、福祉事務所や年金事務所で確かめてください</li>
+    </ul>
+    <p class="credit">作成：<a href="https://www.youtube.com/channel/UCHLF5SOHCHcA-tiVJWGGshA" target="_blank" rel="noopener">リベル_Liber</a>（YouTubeチャンネル）</p>
+  </div>
+</main>
+
+<script>
+// 数字は scripts/gen_nenkin.py が「保護費しらべ」と同じ計算で出したもの（scripts/verify_nenkin.py で確かめる）
+const EXROWS = [{"nm":"東京23区","lvName":"1級地-1","life":76880,"lim":53700,"M":130580},{"nm":"札幌市","lvName":"1級地-2","life":75350,"lim":36000,"M":111350},{"nm":"四万十市","lvName":"3級地-2","life":68850,"lim":29000,"M":97850}];  // [{nm, lvName, life, lim, M}]
+const P = 70608;
+const yen = n => n.toLocaleString('ja-JP');
+const $ = id => document.getElementById(id);
+let ex = 0, mode = 0;
+function paint() {
+  const r = EXROWS[ex], h = mode ? r.M : r.life, scale = Math.max(P, r.M) * 1.04;
+  $('lv').textContent = r.nm + '（' + r.lvName + '）／ 65〜69歳・ひとり暮らし';
+  $('vp').textContent = yen(P) + '円';
+  $('vh').textContent = yen(h) + '円';
+  $('bp').style.width = (P / scale * 100) + '%';
+  $('bl').style.width = (r.life / scale * 100) + '%';
+  $('bh').style.width = (mode ? r.lim / scale * 100 : 0) + '%';
+  const j = $('judge'), d = P - h;
+  j.className = 'judge ' + (d >= 0 ? 'win' : 'lose');
+  j.innerHTML = d >= 0 ? `年金の方が <b>月${yen(d)}円</b> 多い（年金の勝ち）` : `年金の方が <b>月${yen(-d)}円</b> 少ない（生活保護の勝ち）`;
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  const key = b.dataset.ex !== undefined ? 'ex' : 'mode';
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (key === 'ex') ex = +b.dataset.ex; else mode = +b.dataset.mode;
+  paint();
+}));
+
+// スクロールで表示（スマホで縦に長い要素も出るように threshold:0）
+let counted = false;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  if (!counted && e.target.contains($('cnt'))) { counted = true; countUp(); }
+  if (e.target.contains($('judge'))) setTimeout(paint, 150);
+}), {threshold: 0, rootMargin: '0px 0px -12% 0px'});
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+function countUp() {
+  const el = $('cnt'), to = +el.dataset.to, t0 = performance.now(), D = 1100;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { el.textContent = yen(to); return; }
+  (function step(t) { const k = Math.min(1, (t - t0) / D); el.textContent = yen(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); })(t0);
+}
+</script>
+<script src="hub-items.js"></script>
+<script src="related.js" defer></script>
+</body>
+</html>

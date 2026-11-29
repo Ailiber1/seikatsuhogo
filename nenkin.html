@@ -319,7 +319,7 @@ function render(ages, agesDone) {
       <p class="place"><b>${esc(pref.value)} ${esc(name)}</b>（${LV[lv]}）／ ${n === 1 ? 'ひとり暮らし' : '夫婦ふたり'}・${ages.map(a => AGE_LABEL[a]).join('と')}</p>
       <div class="k">${gap > 0 ? '年金で足りない分（生活保護で出る目安・試算）' : '年金は、生活保護の基準を上回っています'}</div>
       <p class="amount">${gap > 0 ? `月 <b>${yen(gap)}</b> 円` : `月 <b>${yen(-gap)}</b> 円 多い`}</p>
-      <p class="calc">最低生活費 <b>${yen(M)}円</b>（生活費 ${yen(life)}円＋${rentLabel} ${yen(rent)}円）− 年金 <b>${yen(p)}円</b></p>
+      <p class="calc">最低生活費 <b>${yen(M)}円</b>（生活費 ${yen(life)}円${rentMode === 'own' ? '・持ち家なので家賃は0円' : '＋' + rentLabel + ' ' + yen(rent) + '円'}）− 年金 <b>${yen(p)}円</b></p>
       <div class="vsrow"><div class="tt"><span>年金</span><span>${yen(p)}円</span></div><div class="tr"><i class="p" style="width:0" data-w="${p / scale * 100}"></i></div></div>
       <div class="vsrow"><div class="tt"><span>生活保護の基準</span><span>${yen(M)}円</span></div><div class="tr"><i class="l" style="width:0" data-w="${life / scale * 100}"></i><i class="h" style="width:0" data-w="${rent / scale * 100}"></i></div></div>
       <div class="legend"><span style="--c:var(--warn)">年金</span><span style="--c:var(--navy)">生活費</span><span style="--c:var(--ok)">家賃</span></div>

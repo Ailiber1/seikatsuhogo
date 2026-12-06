@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生活保護で貯めたお金は、バレる？持っていい貯金と役所の調べ方</title>
+<meta name="description" content="生活保護を受けながら貯めたお金や、家に置いた現金（タンス預金）は役所に分かるのか。役所がお金を調べる3つの方法と、持っていてよい貯金の条件を、国の通知と生活保護法の原文で、生活保護3年目が説明します">
+<style>
+:root{
+  /* 常に白基調。ダークモードには切り替えない */
+  --ground:#ffffff; --panel:#fafbfc; --ink:#242c36; --sub:#5f6a77;
+  --navy:#2b5d8f; --navy-soft:#eef3f8; --on-navy:#ffffff;
+  --ok:#2a7355; --ok-bg:#f1f7f4; --ng:#a4483c; --ng-bg:#fdf3f1;
+  --warn:#8a6420; --warn-bg:#fdf7ea; --line:#e2e7ec; --line-soft:#f0f3f6;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{background:var(--ground); color:var(--ink); margin:0;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Meiryo",system-ui,sans-serif;
+  font-size:17px; line-height:1.8; -webkit-text-size-adjust:100%}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+.nb{display:inline-block}
+h1,.conclusion p,.ch h2,.for-who li,.cta,.card b{word-break:auto-phrase}
+.wrap{max-width:720px; margin:0 auto; padding:26px 16px 44px}
+h1{font-size:clamp(26px,6vw,36px); line-height:1.4; margin:0 0 12px; color:var(--navy); text-wrap:balance}
+h1 small{display:block; font-size:.55em; color:var(--sub); font-weight:600; margin-top:4px}
+.for-who{background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:12px 16px; margin-bottom:16px; font-size:16.5px}
+.for-who b{color:var(--navy)} .for-who ul{margin:4px 0 0; padding-left:1.2em}
+.conclusion{border:2px solid var(--navy); border-radius:14px; padding:16px; margin-bottom:10px; background:#fff}
+.conclusion .k{font-size:14.5px; font-weight:700; color:var(--sub)}
+.conclusion p{margin:4px 0 0; font-size:18px; font-weight:700; line-height:1.6}
+.conclusion b{color:var(--navy)}
+.cta{display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; color:var(--navy); background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:11px 14px; margin:12px 0 22px; font-weight:700; font-size:16.5px; min-height:48px}
+.cta span:last-child{flex:none}
+section.ch{margin:30px 0 8px}
+.ch h2{display:flex; align-items:center; gap:10px; font-size:clamp(19px,4.6vw,23px); line-height:1.45; margin:0 0 12px; color:var(--navy)}
+.ch h2 .b{flex:none; width:34px; height:34px; border-radius:50%; border:2px solid var(--navy); display:grid; place-items:center; font-size:16.5px; font-family:system-ui,sans-serif}
+.ch p{margin:0 0 12px}
+.ch a{color:var(--navy); font-weight:700}
+blockquote{margin:10px 0 4px; padding:10px 14px; background:var(--panel); border-left:4px solid var(--line); font-size:16px; border-radius:0 10px 10px 0}
+.src{font-size:14.5px; color:var(--sub); margin:0 0 8px} .src a{color:var(--navy); font-weight:400}
+.easy{background:var(--ok-bg); border-left:4px solid var(--ok); border-radius:0 10px 10px 0; padding:9px 14px; font-size:16.5px; margin:6px 0 12px}
+.easy b{color:var(--ok)}
+.me{background:var(--warn-bg); border-left:4px solid var(--warn); border-radius:0 10px 10px 0; padding:9px 14px; font-size:16.5px; margin:6px 0 12px}
+.me b{color:var(--warn)}
+.note{font-size:14.5px; color:var(--sub); margin:4px 0 12px}
+.caution{background:var(--warn-bg); border-left:5px solid var(--warn); border-radius:0 11px 11px 0; padding:10px 14px; margin:8px 0 12px}
+.caution b{color:var(--warn)}
+.card{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:#fff}
+.card .mk{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:14px}
+.card .mk.y{background:var(--ok-bg); color:var(--ok)} .card .mk.q{background:var(--warn-bg); color:var(--warn)}
+.card b{display:block; font-size:16.5px} .card small{color:var(--sub); font-size:14.5px; line-height:1.55; display:block}
+.sum h3{font-size:16px; margin:14px 0 6px; color:var(--navy)}
+.fade{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+.fade.in{opacity:1; transform:none}
+.foot{margin-top:28px; font-size:14.5px; color:var(--sub); border-top:1px solid var(--line); padding-top:14px}
+.foot h3{font-size:15px; color:var(--ink); margin:12px 0 4px}
+.foot ul{margin:0; padding-left:1.2em} .foot a{color:var(--navy); word-break:break-all}
+.foot .credit{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); text-align:center; font-size:14px; font-weight:700; color:var(--ink)}
+@media (prefers-reduced-motion:reduce){ .fade{opacity:1; transform:none; transition:none} }
+</style>
+<style>
+/* この資料専用の追加 */
+.flow{border:1.5px solid var(--navy); border-radius:14px; padding:12px; background:#fff; margin:8px 0 12px}
+.flow svg{display:block; width:100%; max-width:420px; height:auto; margin:0 auto}
+.match{display:grid; gap:8px; margin:8px 0 12px}
+.match .row{display:grid; grid-template-columns:7.2em 1fr; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
+.match .row .l{background:var(--navy-soft); color:var(--navy); font-weight:800; font-size:15px; padding:10px 10px; display:flex; align-items:center; line-height:1.45}
+.match .row .r{padding:9px 12px; font-size:16px; line-height:1.6}
+.match .row .r small{display:block; color:var(--sub); font-size:13.5px}
+.ex3{display:grid; gap:8px; margin:10px 0 12px}
+.ex3 .ex{display:flex; gap:10px; align-items:flex-start; border-left:5px solid var(--navy); background:var(--navy-soft); border-radius:0 11px 11px 0; padding:10px 14px}
+.ex3 .ex .nn{flex:none; width:28px; height:28px; border-radius:50%; background:#fff; border:2px solid var(--navy); color:var(--navy); display:grid; place-items:center; font-weight:800; font-size:15px; font-family:system-ui,sans-serif}
+.ex3 .ex b{display:block; font-size:16.5px}
+.ex3 .ex small{display:block; font-size:14.5px; color:var(--sub); line-height:1.55}
+.freq{width:100%; border-collapse:collapse; font-size:15.5px; margin:6px 0 12px; background:#fff}
+.freq th,.freq td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.freq thead th{font-size:13.5px; color:var(--sub)}
+.freq td.r{white-space:nowrap; font-weight:800; color:var(--navy)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="mincho"><span class="nb">生活保護で</span><span class="nb">貯めたお金は、</span><span class="nb">バレる？</span><small><span class="nb">持っていい貯金と、</span><span class="nb">役所の調べ方</span></small></h1>
+  <div class="for-who"><b>このページは、こういう方へ</b>
+    <ul><li>保護費をやり繰りして、<span class="nb">少しずつ貯めている方</span></li>
+    <li>家に置いている現金<span class="nb">（タンス預金）が</span><span class="nb">気になる方</span></li>
+    <li>何のためなら貯めてよいか、<span class="nb">知りたい方</span></li></ul></div>
+
+  <div class="conclusion"><div class="k">結論</div>
+    <p>役所は、<b>銀行や勤め先への問い合わせ</b>・<b>毎年の税の資料との突き合わせ</b>・<b>年1回以上の資産の申告</b>で、お金の状況を知ることができます。家に置いた<b>現金も申告の対象</b>です。<br>一方で、<b>保護費のやり繰りで貯めたお金</b>は、使い道が生活保護の目的に反しなければ、<b>持っていてよい</b>とされています。<br>国の通知に、<b>金額の上限は書かれていません</b>。</p></div>
+  <a class="cta" href="yarikuri.html"><span>貯め方と使い道を選ぶと、持っていてよいかの決まりが分かる（貯めたお金しらべ）</span><span>→</span></a>
+
+  <section class="ch fade">
+    <h2><span class="b">1</span>役所がお金を知る、3つの方法</h2>
+    <div class="flow">
+      <svg viewBox="0 0 360 330" role="img" aria-label="役所がお金の状況を知る3つの方法">
+        <rect x="95" y="6" width="170" height="46" rx="10" fill="#eef3f8" stroke="#2b5d8f" stroke-width="2"/>
+        <text x="180" y="35" text-anchor="middle" font-size="17" font-weight="700" fill="#2b5d8f">福祉事務所</text>
+        <path d="M180 52 V72 M60 72 H300 M60 72 V96 M180 72 V96 M300 72 V96" fill="none" stroke="#5f6a77" stroke-width="2"/>
+        <rect x="8" y="100" width="104" height="120" rx="10" fill="#fff" stroke="#2b5d8f" stroke-width="2"/>
+        <text x="60" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#2b5d8f">①問い合わせ</text>
+        <text x="60" y="156" text-anchor="middle" font-size="13.5" fill="#242c36">銀行</text>
+        <text x="60" y="178" text-anchor="middle" font-size="13.5" fill="#242c36">勤め先</text>
+        <text x="60" y="200" text-anchor="middle" font-size="13.5" fill="#242c36">年金など</text>
+        <rect x="128" y="100" width="104" height="120" rx="10" fill="#fff" stroke="#2b5d8f" stroke-width="2"/>
+        <text x="180" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#2b5d8f">②税の資料</text>
+        <text x="180" y="156" text-anchor="middle" font-size="13.5" fill="#242c36">毎年6月以降</text>
+        <text x="180" y="178" text-anchor="middle" font-size="13.5" fill="#242c36">申告した収入と</text>
+        <text x="180" y="200" text-anchor="middle" font-size="13.5" fill="#242c36">突き合わせ</text>
+        <rect x="248" y="100" width="104" height="120" rx="10" fill="#fff" stroke="#2b5d8f" stroke-width="2"/>
+        <text x="300" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#2b5d8f">③本人の申告</text>
+        <text x="300" y="156" text-anchor="middle" font-size="13.5" fill="#242c36">資産は</text>
+        <text x="300" y="178" text-anchor="middle" font-size="13.5" fill="#242c36">年1回以上</text>
+        <text x="300" y="200" text-anchor="middle" font-size="13.5" fill="#242c36">現金も対象</text>
+        <rect x="20" y="244" width="320" height="76" rx="10" fill="#fdf7ea" stroke="#8a6420" stroke-width="2"/>
+        <text x="180" y="272" text-anchor="middle" font-size="15.5" font-weight="700" fill="#8a6420">申告の中身に不審があると</text>
+        <text x="180" y="298" text-anchor="middle" font-size="14.5" fill="#242c36">関係先まで調べることになっている</text>
+      </svg>
+    </div>
+    <p><b>① 銀行・勤め先などへの問い合わせ</b>。法律で、こう決まっています。</p>
+    <blockquote>{{Q_LAW29}}</blockquote>
+    <p>問い合わせてよい中身は、受けている人なら、これです。</p>
+    <blockquote>{{Q_LAW29_1}}</blockquote>
+    <p class="src">出典: <a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法 第29条第1項・第1号</a>（e-Gov法令検索）</p>
+    <p><b>② 毎年の税の資料との突き合わせ</b>。</p>
+    <blockquote>{{Q_KAZEI}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第12の3</a>（厚労省 生活保護実施要領等 2026年4月施行）</p>
+    <p><b>③ 本人の申告</b>。収入の申告は、働ける人は毎月、働くのが難しい人でも年1回以上です。</p>
+    <blockquote>{{Q_SHUNYU}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第8の55）の答え</a></p>
+    <div class="easy"><b>やさしく言うと：</b>役所は「通帳を見る」だけでなく、<b>銀行・勤め先・税の資料</b>からもお金の動きを知ることができます。申告と合わないところがあれば、分かる作りです。私の申請のときも、通帳の出入りを1つずつ聞かれました → <a href="houmon-setsumei.html">ケースワーカーは部屋の何を見る？</a></div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">2</span>家に置いた現金（タンス預金）は？</h2>
+    <p>申告する資産には、<b>預金だけでなく現金も</b>入っています。</p>
+    <blockquote>{{Q_SHISAN}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第3の13）の答え</a></p>
+    <div class="easy"><b>やさしく言うと：</b>銀行に入れずに家に置いても、<b>申告しなくてよいお金にはなりません</b>。「見つかるか」より、「申告しているか」が分かれ目です。収入や暮らしに変わったことがあれば、届け出る決まりもあります（生活保護法 第61条）。届け出の話は → <a href="yatte-setsumei.html">やってはいけないこと5つ</a></div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">3</span>やり繰りで貯めたお金は、持っていてよい</h2>
+    <p>国の通知には、まさにこの問いがあります。</p>
+    <blockquote>{{Q_YQ}}</blockquote>
+    <p>答えは、まず2つを確かめる、というものです。</p>
+    <blockquote>{{Q_YA1}}</blockquote>
+    <p>そのうえで、こう書かれています。</p>
+    <blockquote>{{Q_YA2}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第3の18）</a>の問いと答え</p>
+    <div class="ex3">
+      <div class="ex"><span class="nn">1</span><div><b>受ける前から持っていたお金ではない</b><small>申請のときのお金の扱いは別 → <a href="chokin-setsumei.html">受けられる貯金の境目</a></small></div></div>
+      <div class="ex"><span class="nn">2</span><div><b>申告していない収入で貯めたお金ではない</b><small>働いた分・もらった分を申告していないと、この扱いにならない</small></div></div>
+      <div class="ex"><span class="nn">3</span><div><b>使い道を聞かれて、生活保護の目的に反しない</b><small>何に使うつもりかを、答えられるようにしておく</small></div></div>
+    </div>
+    <div class="easy"><b>やさしく言うと：</b>保護費を毎月少しずつ残して貯めたお金は、<b>使い道がまっとうなら、取り上げられない</b>。国の通知には、<b>「いくらまで」という上限は書かれていません</b>。</div>
+    <p>ただし、2つの注意も書かれています。</p>
+    <blockquote>{{Q_YA3}}</blockquote>
+    <blockquote>{{Q_YA4}}</blockquote>
+    <p class="src">出典: 同 問（第3の18）の答え</p>
+    <div class="easy"><b>やさしく言うと：</b>貯めたお金で買う物は、<b>別に保護費から出してもらうことはできない</b>（二重にはもらえない）。そして、計画的に使うよう<b>助言されることがある</b>。</div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">4</span>持っていてよい扱いにならないとき</h2>
+    <blockquote>{{Q_YNG}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第3の18）の答え</a></p>
+    <p>「保有の認められない物品」の例として、国の通知は、たとえばこう決めています。</p>
+    <blockquote>{{Q_KIKINZOKU}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第3の4の(3)</a>　車の扱いは → <a href="kuruma-setsumei.html">生活保護でも、車は持てる？</a></p>
+    <div class="caution"><b>使い道が目的に反するとされると、</b>貯めたお金は「生活に使うべきお金」と見なされ、収入として扱われたり、保護が止まったりすることがあります。</div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">5</span>子どもの進学のために貯めるとき</h2>
+    <p>高校生の子どもの、卒業後の進学のためのお金は、条件つきで認められています。その条件の1つが、これです。</p>
+    <blockquote>{{Q_SHINGAKU}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第3の18－2）の答え</a>（ほかに、資格が取れる学校であることなど、4つの条件のすべてが必要）</p>
+    <div class="easy"><b>やさしく言うと：</b>進学のための貯金は、<b>貯め始める前に</b>、何にいくら使うかを決めて、福祉事務所の承認をもらうのが原則です。</div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">6</span>保護をやめたら、貯めたお金は？</h2>
+    <blockquote>{{Q_HAISHI}}</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第3の18-3）の答え</a></p>
+    <div class="easy"><b>やさしく言うと：</b>保護をやめたあとは、<b>何に使っても自由</b>。ただし、もう一度申請するときは、そのお金も「まず使うべきお金」として数えられます。働いて保護を抜けるときにもらえるお金の話は → <a href="nokoseru-setsumei.html">働いて残せるお金</a></div>
+  </section>
+  <a class="cta" href="yarikuri.html"><span>自分のお金の貯め方と使い道を選んで、決まりを確かめる（貯めたお金しらべ）</span><span>→</span></a>
+
+  <section class="ch sum fade">
+    <h2><span class="b">✓</span>まとめ</h2>
+    <h3>分かっていること</h3>
+    <div class="card"><span class="mk y">✓</span><div><b>役所は、銀行・勤め先・税の資料・本人の申告でお金を知ることができる</b><small>家に置いた現金も、申告する資産に入る</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>保護費のやり繰りで貯めたお金は、持っていてよい</b><small>受ける前のお金でない・申告していない収入でない・使い道が目的に反しない、のとき</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>国の通知に、金額の上限は書かれていない</b><small>使い道を聞かれ、計画的に使うよう助言されることはある</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>貴金属など、持てない物を買うためのお金は認められない</b><small>収入として扱われたり、保護が止まったりすることがある</small></div></div>
+    <h3>まだ分からないこと</h3>
+    <div class="card"><span class="mk q">？</span><div><b>どんな使い道なら「目的に反しない」か</b><small>国の通知に品目の一覧はない。福祉事務所が、話を聞いて判断する</small></div></div>
+    <div class="card"><span class="mk q">？</span><div><b>実際にどれくらい貯まると、何か言われるか</b><small>地域や担当者で違う。気になるときは、先に使い道を相談する</small></div></div>
+  </section>
+
+  <div class="foot">
+    <h3>根拠資料</h3>
+    <ul>
+      <li><a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">厚労省「2026（令和8）年4月1日施行 生活保護実施要領等」</a>：局長通知 第3の4・第12の3、課長通知 問（第3の13）・問（第3の18）・問（第3の18－2）・問（第3の18-3）・問（第8の55）。※資料に「未定稿」の注記あり</li>
+      <li><a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法（e-Gov法令検索）</a>：第29条・第61条（2026年12月6日に取得）</li>
+    </ul>
+    <h3>読むときの注意</h3>
+    <ul>
+      <li>確認日: 2026年12月6日。引用は「（中略）」のところ以外、原文のままです。「やさしく言うと」は私の言い換えです</li>
+      <li>法律の引用の「（中略）」は、年金機構・共済組合などの名前を省いた部分です</li>
+      <li>個人が作ったもので、行政の公式資料ではありません。個別の判断は、福祉事務所で確かめてください</li>
+    </ul>
+    <p class="credit">作成：<a href="https://www.youtube.com/channel/UCHLF5SOHCHcA-tiVJWGGshA" target="_blank" rel="noopener">リベル_Liber</a>（YouTubeチャンネル）</p>
+  </div>
+</main>
+
+<script>
+// スクロールで表示（スマホで縦に長い要素も出るように threshold:0）
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+}), {threshold: 0, rootMargin: '0px 0px -12% 0px'});
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+<script src="hub-items.js"></script>
+<script src="related.js" defer></script>
+</body>
+</html>

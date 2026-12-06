@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貯めたお金しらべ｜生活保護で貯めたお金は持っていていい？</title>
+<meta name="description" content="生活保護を受けながら貯めたお金。貯め方と使い道を選ぶと、持っていてよいか、何を確かめられるかが、国の通知と生活保護法の原文つきで分かります">
+<style>
+:root{
+  /* 常に白基調。ダークモードには切り替えない */
+  --ground:#ffffff; --panel:#fafbfc; --ink:#242c36; --sub:#5f6a77;
+  --navy:#2b5d8f; --navy-soft:#eef3f8; --on-navy:#ffffff;
+  --ok:#2a7355; --ok-bg:#f1f7f4; --ng:#a4483c; --ng-bg:#fdf3f1;
+  --warn:#8a6420; --warn-bg:#fdf7ea; --line:#e2e7ec; --line-soft:#f0f3f6;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{background:var(--ground); color:var(--ink); margin:0;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Meiryo",system-ui,sans-serif;
+  font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+.num{font-variant-numeric:tabular-nums}
+h1,.lead,.for-who li,.ans h3,.ans p,.box h3,.guide,.item b.t{word-break:auto-phrase}
+.wrap{max-width:720px; margin:0 auto; padding:24px 16px 44px}
+h1{font-size:clamp(24px,5.2vw,32px); line-height:1.4; margin:0 0 8px; color:var(--navy); text-wrap:balance}
+.lead{color:var(--sub); font-size:16px; margin:0 0 16px}
+.for-who{background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:12px 16px; margin-bottom:18px; font-size:16px}
+.for-who b{color:var(--navy)}
+.for-who ul{margin:4px 0 0; padding-left:1.2em}
+
+.step{background:var(--panel); border:2px solid var(--line); border-radius:13px; padding:14px 16px; margin-bottom:12px; transition:border-color .3s, opacity .3s}
+.step.off{opacity:.5}
+.step.done{border-color:var(--navy)}
+.step h2{font-size:17px; margin:0 0 8px; display:flex; gap:9px; align-items:center; line-height:1.45}
+.step h2 .n{flex:none; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:13px}
+.step .hint{font-size:14px; color:var(--sub); margin:6px 0 0}
+select,input[type=number]{font:inherit; font-size:16px; width:100%; min-height:44px; padding:8px 10px; border:2px solid var(--line); border-radius:9px; background:#fff; color:var(--ink)}
+select:focus,input:focus{outline:3px solid var(--navy-soft); border-color:var(--navy)}
+select:disabled,input:disabled{background:var(--line-soft); color:var(--sub)}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ages{display:grid; gap:8px}
+.ages label,.lab{font-size:14px; font-weight:700; color:var(--sub); display:block; margin-bottom:2px}
+.yen-in{display:flex; align-items:center; gap:8px}
+.yen-in span{flex:none; font-weight:700}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 2px}
+.chip{font:inherit; font-size:15.5px; font-weight:700; color:var(--navy); background:#fff; border:2px solid var(--line); border-radius:22px; padding:7px 14px; min-height:44px; cursor:pointer; text-align:left; line-height:1.4}
+.chip[aria-pressed=true]{border-color:var(--navy); background:var(--navy-soft)}
+
+#result,#result2{margin-top:14px}
+.guide{border:2px dashed var(--line); border-radius:13px; padding:18px; text-align:center; color:var(--sub); font-size:16px}
+.guide b{color:var(--navy)}
+.res{animation:pop .45s ease}
+@keyframes pop{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.verdict{border-left:6px solid var(--navy); background:var(--navy-soft); border-radius:0 13px 13px 0; padding:14px 16px; margin-bottom:12px}
+.verdict .k{font-size:14px; font-weight:700; color:var(--sub)}
+.verdict .place{font-size:14.5px; color:var(--sub); margin:0 0 2px}
+.amount{font-size:18px; font-weight:700; margin:2px 0; line-height:1.5}
+.amount b{font-size:clamp(36px,9vw,50px); color:var(--navy); font-variant-numeric:tabular-nums; letter-spacing:.01em}
+.calc{font-size:14.5px; margin:2px 0 0; color:var(--sub)}
+.calc b{color:var(--ink)}
+
+.item{border:1px solid var(--line); border-left:5px solid var(--c); border-radius:0 11px 11px 0; padding:11px 14px; margin-bottom:8px; background:#fff; animation:pop .35s ease}
+.item .tag{display:inline-block; font-size:14px; font-weight:800; color:var(--c); margin-bottom:2px}
+.item b.t{display:block; font-size:17px; line-height:1.5}
+.item p{margin:4px 0 0; font-size:16px}
+.item .q{font-size:14.5px; color:var(--sub); background:var(--panel); border-left:3px solid var(--line); padding:6px 10px; margin-top:7px}
+.item .q a{color:var(--navy)}
+.item .go{display:inline-block; margin-top:7px; font-size:15.5px; font-weight:700; color:var(--navy)}
+.item.ok{--c:var(--ok)} .item.mid{--c:var(--warn)} .item.ng{--c:var(--ng)}
+
+.ans{border-radius:0 13px 13px 0; padding:13px 16px; margin-bottom:12px; border-left:6px solid}
+.ans.ok{background:var(--ok-bg); border-color:var(--ok)} .ans.ok h3{color:var(--ok)}
+.ans.cut{background:var(--warn-bg); border-color:var(--warn)} .ans.cut h3{color:var(--warn)}
+.ans.over{background:var(--ng-bg); border-color:var(--ng)} .ans.over h3{color:var(--ng)}
+.ans h3{font-size:clamp(18px,4.6vw,21px); margin:0 0 4px; line-height:1.45}
+.ans p{margin:0 0 6px; font-size:16px} .ans p:last-child{margin:0}
+.ans a{color:var(--navy); font-weight:700}
+
+.box{background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:12px 15px; margin-bottom:10px}
+.box h3{font-size:16.5px; margin:0 0 6px; color:var(--navy)}
+.box p{margin:0 0 6px; font-size:16px} .box p:last-child{margin:0}
+.box ul{margin:0; padding-left:1.2em; font-size:15.5px}
+.box a{color:var(--navy); font-weight:700}
+.box.warn{background:var(--warn-bg); border-color:var(--warn)} .box.warn h3{color:var(--warn)}
+.part{font-size:clamp(19px,4.6vw,22px); color:var(--navy); margin:30px 0 4px; line-height:1.45}
+.part-lead{font-size:15.5px; color:var(--sub); margin:0 0 12px}
+
+.reset{font:inherit; font-size:15px; font-weight:700; color:var(--navy); background:var(--navy-soft); border:none; border-radius:8px; padding:8px 14px; min-height:44px; cursor:pointer; margin-top:4px}
+.foot{margin-top:24px; font-size:14.5px; color:var(--sub); border-top:1px solid var(--line); padding-top:14px}
+.foot a{color:var(--navy); word-break:break-all}
+.foot .credit{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); text-align:center; font-size:14px; font-weight:700; color:var(--ink)}
+@media (max-width:480px){ .row2{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .res,.item{animation:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="mincho">貯めたお金しらべ</h1>
+  <p class="lead">貯めたお金の<b>貯め方</b>と<b>使い道</b>を選ぶと、持っていてよいかについて<b>国の通知と生活保護法にどう書いてあるか</b>を、原文つきで確かめられます。</p>
+  <div class="for-who"><b>このツールは、こういう方へ</b>
+    <ul><li>保護費をやり繰りして、少しずつ貯めている方</li>
+    <li>家に置いている現金が気になる方</li>
+    <li>貯めたお金を何に使ってよいか、知りたい方</li></ul></div>
+
+  <div class="step" id="s1">
+    <h2><span class="n">1</span>そのお金は、どうやって貯めた？</h2>
+    <select id="how" aria-label="貯め方"><option value="">選んでください</option></select>
+  </div>
+  <div class="step off" id="s2">
+    <h2><span class="n">2</span>何に使うつもり？</h2>
+    <select id="use" disabled aria-label="使い道"><option value="">選んでください</option></select>
+  </div>
+  <div id="result" aria-live="polite"><div class="guide">上で<b>貯め方</b>と<b>使い道</b>を選ぶと、ここに<br><b>国の決まりの答え</b>と<b>原文</b>が出ます。</div></div>
+
+  <div class="foot">
+    <p>この結果は、厚生労働省の「生活保護実施要領等」（2026年4月施行）と生活保護法から、該当する部分をそのまま引用して並べたものです。国の通知に「この品目ならよい」という一覧はなく、使い道が目的に反しないかは、福祉事務所が話を聞いて判断します。選んだ内容はこの画面の中だけで処理していて、どこにも送信していません。ページが開かれた回数と結果が出た回数だけは、Cookieを使わず、個人を特定しない方法で数えています。</p>
+    <p>引用は原文のままです。「やさしく言うと」と「私の読み」は私の言葉です。</p>
+    <p>根拠: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">厚労省「生活保護実施要領等」2026年4月施行（課長通知 問（第3の18）ほか）</a> ／ <a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法 第29条・第61条（e-Gov）</a></p>
+    <p>くわしい説明は → <a href="yarikuri-setsumei.html">生活保護で貯めたお金は、バレる？</a></p>
+    <p>確認日: 2026年12月6日 ／ 個人が作ったもので、行政の公式ツールではありません。法律上の助言でもありません。</p>
+    <p class="credit">作成：<a href="https://www.youtube.com/channel/UCHLF5SOHCHcA-tiVJWGGshA" target="_blank" rel="noopener">リベル_Liber</a>（YouTubeチャンネル）</p>
+  </div>
+</main>
+
+<script>
+const DATA = /*DATA*/;
+const Q = DATA.quotes;
+const SRC = {yoryo: DATA.source.yoryo.url, law: DATA.source.law.url};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const HOW = [
+  {k:'yarikuri',  name:'保護費をやり繰りして残した'},
+  {k:'shotoku',   name:'働いた収入から残した（申告している）'},
+  {k:'mae',       name:'生活保護を受ける前から持っていた'},
+  {k:'mishinkoku',name:'申告していない収入・もらったお金'},
+];
+const USE = [
+  {k:'kurashi',  name:'暮らしに要る物（家電・家具・服など）'},
+  {k:'hikkoshi', name:'引っ越し'},
+  {k:'shigoto',  name:'仕事を始める準備・資格'},
+  {k:'shingaku', name:'子どもの、高校を出たあとの進学'},
+  {k:'kankon',   name:'冠婚葬祭・帰省'},
+  {k:'shumi',    name:'旅行・趣味'},
+  {k:'kouka',    name:'貴金属など、持つのを認められていない物'},
+  {k:'mada',     name:'まだ決めていない'},
+];
+
+const how = $('how'), use = $('use');
+HOW.forEach(g => how.add(new Option(g.name, g.k)));
+how.addEventListener('change', () => {
+  use.innerHTML = '<option value="">選んでください</option>';
+  USE.forEach(s => use.add(new Option(s.name, s.k)));
+  use.disabled = !how.value;
+  $('s2').classList.toggle('off', !how.value);
+  $('s1').classList.toggle('done', !!how.value);
+  paint();
+});
+use.addEventListener('change', paint);
+
+// 使い道ごとの答え（保護費のやり繰りで貯めたお金の場合）
+function byUse(u) {
+  const OK_HEAD = '使い道が目的に反しなければ、持っていてよい';
+  const base = {cls:'ok', head:OK_HEAD, q:['ya2','ya3']};
+  if (u === 'kurashi') return {...base,
+    say:'やり繰りで貯めたお金は、使い道を聞かれて、生活保護の目的に反しないと認められれば、持っていてよいとされています。貯めたお金で買う物の分は、別に保護費から出してもらうことはできません。',
+    mine:'暮らしに要る物を買うための貯金は、目的に反するとはされにくいと考えています。ただ、国の通知に品目の一覧はありません。'};
+  if (u === 'hikkoshi') return {...base,
+    say:'使い道を聞かれて、目的に反しないと認められれば、持っていてよいとされています。貯めたお金で払う分は、別に保護費から出してもらうことはできません。',
+    mine:'引っ越しは、先に担当に相談しておく方が安全です。引っ越し代が保護費から出る場合もあるので、どちらで払うかを確かめてから動くのがよいと考えています。'};
+  if (u === 'shigoto') return {...base,
+    say:'使い道を聞かれて、目的に反しないと認められれば、持っていてよいとされています。貯めたお金で払う分は、働いた収入から「必要経費」として引いてもらうことはできません。',
+    mine:'仕事を始める準備は、自立に向けた使い道なので、目的に反するとはされにくいと考えています。', go:['働いて残せるお金（基礎控除・就労自立給付金）','nokoseru-setsumei.html']};
+  if (u === 'shingaku') return {cls:'mid', head:'認められる。ただし4つの条件と、先の承認が要る', q:['shingaku'],
+    say:'高校生の子どもの、卒業後の進学（資格が取れる専修学校・各種学校・大学）の入学料などに充てる貯金は、4つの条件のすべてに当てはまれば、持っていてよいとされています。その1つが、貯め始める前に、何にいくら使うかを決めて、福祉事務所の承認をもらうことです。',
+    mine:'これから貯めるなら、貯め始める前に担当に相談するのが一番だと考えています。'};
+  if (u === 'kankon') return {...base,
+    say:'使い道を聞かれて、目的に反しないと認められれば、持っていてよいとされています。',
+    mine:'冠婚葬祭や帰省は、暮らしの中で必要になる出費なので、目的に反するとはされにくいと考えています。ただ、国の通知に品目の一覧はありません。'};
+  if (u === 'shumi') return {cls:'mid', head:'目的に反するかは、福祉事務所が話を聞いて判断', q:['ya2','ya4'],
+    say:'国の通知に「旅行や趣味はだめ」とも「よい」とも書かれていません。使い道を聞いて、目的に反しないかを福祉事務所が判断します。計画的に使うよう助言されることがあります。',
+    mine:'暮らしの楽しみに使うこと自体が、すぐに問題になるとは考えていません。ただ、金額が大きいときは、先に担当に話しておく方が安心です。'};
+  if (u === 'kouka') return {cls:'ng', head:'持っていてよい扱いにならない', q:['yng','kikinzoku'],
+    say:'持つのを認められていない物を買うための貯金は、「生活のために使うべきお金」と見なされます。収入として扱われたり、保護が止まったりすることがあります。',
+    go:['車の扱いは別に決まりがあります（生活保護でも、車は持てる？）','kuruma-setsumei.html']};
+  if (u === 'mada') return {cls:'mid', head:'使い道を聞かれる。決めておくと話しやすい', q:['ya2','ya4'],
+    say:'やり繰りで貯めたお金は、使い道を聞いて、目的に反しないかで扱いが決まります。国の通知に、金額の上限は書かれていません。計画的に使うよう助言されることがあります。',
+    mine:'聞かれたときに答えられるよう、「何のために貯めているか」を決めておくのがよいと考えています。'};
+}
+
+function answer(h, u) {
+  if (h === 'mae') return {cls:'mid', head:'「やり繰りの貯金」とは別の扱い', q:['ya1'],
+    say:'国の通知は、やり繰りの貯金として扱う前に、まず「受ける前から持っていたお金ではないか」を確かめるとしています。受ける前からのお金は、申請のときの決まりで扱われます。',
+    go:['申請のときのお金の扱い（受けられる貯金の境目）','chokin-setsumei.html']};
+  if (h === 'mishinkoku') return {cls:'ng', head:'この扱いにならない。まず申告を', q:['ya1','law61','kazei'],
+    say:'申告していない収入で貯めたお金は、「やり繰りで貯めたお金」として持っていてよい扱いになりません。収入が変わったら届け出る決まりがあり、毎年、税の資料と突き合わせる調べもあります。',
+    mine:'気づいた時点で、自分から担当に話して申告するのが、いちばん傷が浅いと考えています。',
+    go:['やってはいけないこと5つ','yatte-setsumei.html']};
+  const a = byUse(u);
+  if (h === 'shotoku') a.note = '国の通知の問（第3の18）は「保護費のやり繰り」で貯めたお金の問いです。申告した働いた収入から残した分について、はっきり書いた部分は見つけられませんでした。使い道と一緒に、担当に確かめてください。';
+  return a;
+}
+
+function paint() {
+  const out = $('result');
+  if (!how.value || !use.value || use.disabled) {
+    out.innerHTML = '<div class="guide">上で<b>貯め方</b>と<b>使い道</b>を選ぶと、ここに<br><b>国の決まりの答え</b>と<b>原文</b>が出ます。</div>';
+    return;
+  }
+  const a = answer(how.value, use.value);
+  if (window.gcUse) gcUse('貯めたお金しらべ');
+  $('s2').classList.add('done');
+  out.innerHTML = `<div class="res">
+    <div class="verdict">
+      <div class="k">${esc(HOW.find(x => x.k === how.value).name)}　／　${esc(USE.find(x => x.k === use.value).name)}</div>
+      <p class="amount" style="font-size:21px">${esc(a.head)}</p>
+    </div>
+    ${a.note ? `<div class="box warn"><h3>この貯め方について</h3><p>${esc(a.note)}</p></div>` : ''}
+    <div class="box"><h3>やさしく言うと</h3><p>${esc(a.say)}</p></div>
+    ${a.mine ? `<div class="box"><h3>私の読み</h3><p>${esc(a.mine)}</p></div>` : ''}
+    ${a.q.map(k => `<div class="item ${a.cls}">
+      <span class="tag">原文</span>
+      <p>「${esc(Q[k].text)}」</p>
+      <div class="q"><a href="${esc(SRC[Q[k].doc])}" target="_blank" rel="noopener">${esc(Q[k].src)}</a></div></div>`).join('')}
+    <div class="box"><h3>役所がお金を知る方法</h3><ul>
+      <li>銀行・勤め先などへの問い合わせ（生活保護法 第29条）</li>
+      <li>毎年6月以降の、税の資料との突き合わせ</li>
+      <li>年1回以上の資産の申告（家に置いた現金も入る）</li></ul>
+      <p style="margin-top:6px">くわしくは → <a href="yarikuri-setsumei.html">生活保護で貯めたお金は、バレる？</a></p></div>
+    ${a.go ? `<a class="go" href="${esc(a.go[1])}" style="display:inline-block;font-weight:700;color:var(--navy);margin:2px 0 10px">→ ${esc(a.go[0])}</a>` : ''}
+    <div><button class="reset" type="button" id="reset">最初からやり直す</button></div>
+  </div>`;
+  $('reset').addEventListener('click', () => {
+    how.value = ''; use.innerHTML = '<option value="">選んでください</option>'; use.disabled = true;
+    $('s2').classList.add('off'); $('s1').classList.remove('done'); $('s2').classList.remove('done');
+    paint(); window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+}
+</script>
+<script src="hub-items.js"></script>
+<script src="related.js" defer></script>
+</body>
+</html>

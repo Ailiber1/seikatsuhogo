@@ -200,7 +200,7 @@ function paint() {
     ${a.me ? `<div class="box warn"><h3>私の場合</h3><p>${esc(a.me)}</p></div>` : ''}
     ${a.q.map(k => `<div class="item ${a.cls}">
       <span class="tag">原文</span>
-      <p>「${esc(Q[k].text)}」</p>
+      <p style="white-space:pre-line">「${esc(Q[k].disp || Q[k].text)}」</p>
       <div class="q"><a href="${esc(SRC[Q[k].doc])}" target="_blank" rel="noopener">${esc(Q[k].src)}</a></div></div>`).join('')}
     <div class="box"><h3>この結果を見るときの注意</h3><ul>
       <li>実際の回数や聞かれることは、地域・担当者・世帯の事情で違います。</li>

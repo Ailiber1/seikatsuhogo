@@ -14,7 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data" / "houmon.json").read_text(encoding="utf-8"))
 dump = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
-q = {"Q_" + k.upper(): v["text"] for k, v in D["quotes"].items()}
+import re
+# 箇条書きの引用（臨時訪問のア〜エ）は、表示のときだけ項目ごとに改行する（原文の文字はそのまま）
+split_items = lambda t: re.sub(r"(?<=[。場合）])(?=[アイウエ][^、])", "\n", t)
+for v in D["quotes"].values():
+    if "ア申請" in v["text"]:
+        v["disp"] = split_items(v["text"])
+q = {"Q_" + k.upper(): v.get("disp", v["text"]).replace("\n", "<br>") for k, v in D["quotes"].items()}
 q["VIDEO_ID"] = D["taiken"]["video"]["id"]
 q["VIDEO_TITLE"] = D["taiken"]["video"]["title"]
 

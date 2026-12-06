@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家庭訪問しらべ｜ケースワーカーはいつ・何回・何を確かめる？</title>
+<meta name="description" content="生活保護のケースワーカーの家庭訪問。自分の暮らし方と知りたいことを選ぶと、いつ・何回来るのか、何を確かめられるのか、断るとどうなるのかが、国の通知と生活保護法の原文つきで分かります">
+<style>
+:root{
+  /* 常に白基調。ダークモードには切り替えない */
+  --ground:#ffffff; --panel:#fafbfc; --ink:#242c36; --sub:#5f6a77;
+  --navy:#2b5d8f; --navy-soft:#eef3f8; --on-navy:#ffffff;
+  --ok:#2a7355; --ok-bg:#f1f7f4; --ng:#a4483c; --ng-bg:#fdf3f1;
+  --warn:#8a6420; --warn-bg:#fdf7ea; --line:#e2e7ec; --line-soft:#f0f3f6;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{background:var(--ground); color:var(--ink); margin:0;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Meiryo",system-ui,sans-serif;
+  font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+.num{font-variant-numeric:tabular-nums}
+h1,.lead,.for-who li,.ans h3,.ans p,.box h3,.guide,.item b.t{word-break:auto-phrase}
+.wrap{max-width:720px; margin:0 auto; padding:24px 16px 44px}
+h1{font-size:clamp(24px,5.2vw,32px); line-height:1.4; margin:0 0 8px; color:var(--navy); text-wrap:balance}
+.lead{color:var(--sub); font-size:16px; margin:0 0 16px}
+.for-who{background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:12px 16px; margin-bottom:18px; font-size:16px}
+.for-who b{color:var(--navy)}
+.for-who ul{margin:4px 0 0; padding-left:1.2em}
+
+.step{background:var(--panel); border:2px solid var(--line); border-radius:13px; padding:14px 16px; margin-bottom:12px; transition:border-color .3s, opacity .3s}
+.step.off{opacity:.5}
+.step.done{border-color:var(--navy)}
+.step h2{font-size:17px; margin:0 0 8px; display:flex; gap:9px; align-items:center; line-height:1.45}
+.step h2 .n{flex:none; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:13px}
+.step .hint{font-size:14px; color:var(--sub); margin:6px 0 0}
+select,input[type=number]{font:inherit; font-size:16px; width:100%; min-height:44px; padding:8px 10px; border:2px solid var(--line); border-radius:9px; background:#fff; color:var(--ink)}
+select:focus,input:focus{outline:3px solid var(--navy-soft); border-color:var(--navy)}
+select:disabled,input:disabled{background:var(--line-soft); color:var(--sub)}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.ages{display:grid; gap:8px}
+.ages label,.lab{font-size:14px; font-weight:700; color:var(--sub); display:block; margin-bottom:2px}
+.yen-in{display:flex; align-items:center; gap:8px}
+.yen-in span{flex:none; font-weight:700}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 2px}
+.chip{font:inherit; font-size:15.5px; font-weight:700; color:var(--navy); background:#fff; border:2px solid var(--line); border-radius:22px; padding:7px 14px; min-height:44px; cursor:pointer; text-align:left; line-height:1.4}
+.chip[aria-pressed=true]{border-color:var(--navy); background:var(--navy-soft)}
+
+#result,#result2{margin-top:14px}
+.guide{border:2px dashed var(--line); border-radius:13px; padding:18px; text-align:center; color:var(--sub); font-size:16px}
+.guide b{color:var(--navy)}
+.res{animation:pop .45s ease}
+@keyframes pop{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.verdict{border-left:6px solid var(--navy); background:var(--navy-soft); border-radius:0 13px 13px 0; padding:14px 16px; margin-bottom:12px}
+.verdict .k{font-size:14px; font-weight:700; color:var(--sub)}
+.verdict .place{font-size:14.5px; color:var(--sub); margin:0 0 2px}
+.amount{font-size:18px; font-weight:700; margin:2px 0; line-height:1.5}
+.amount b{font-size:clamp(36px,9vw,50px); color:var(--navy); font-variant-numeric:tabular-nums; letter-spacing:.01em}
+.calc{font-size:14.5px; margin:2px 0 0; color:var(--sub)}
+.calc b{color:var(--ink)}
+
+.item{border:1px solid var(--line); border-left:5px solid var(--c); border-radius:0 11px 11px 0; padding:11px 14px; margin-bottom:8px; background:#fff; animation:pop .35s ease}
+.item .tag{display:inline-block; font-size:14px; font-weight:800; color:var(--c); margin-bottom:2px}
+.item b.t{display:block; font-size:17px; line-height:1.5}
+.item p{margin:4px 0 0; font-size:16px}
+.item .q{font-size:14.5px; color:var(--sub); background:var(--panel); border-left:3px solid var(--line); padding:6px 10px; margin-top:7px}
+.item .q a{color:var(--navy)}
+.item .go{display:inline-block; margin-top:7px; font-size:15.5px; font-weight:700; color:var(--navy)}
+.item.ok{--c:var(--ok)} .item.mid{--c:var(--warn)}
+
+.ans{border-radius:0 13px 13px 0; padding:13px 16px; margin-bottom:12px; border-left:6px solid}
+.ans.ok{background:var(--ok-bg); border-color:var(--ok)} .ans.ok h3{color:var(--ok)}
+.ans.cut{background:var(--warn-bg); border-color:var(--warn)} .ans.cut h3{color:var(--warn)}
+.ans.over{background:var(--ng-bg); border-color:var(--ng)} .ans.over h3{color:var(--ng)}
+.ans h3{font-size:clamp(18px,4.6vw,21px); margin:0 0 4px; line-height:1.45}
+.ans p{margin:0 0 6px; font-size:16px} .ans p:last-child{margin:0}
+.ans a{color:var(--navy); font-weight:700}
+
+.box{background:var(--panel); border:2px solid var(--line); border-radius:12px; padding:12px 15px; margin-bottom:10px}
+.box h3{font-size:16.5px; margin:0 0 6px; color:var(--navy)}
+.box p{margin:0 0 6px; font-size:16px} .box p:last-child{margin:0}
+.box ul{margin:0; padding-left:1.2em; font-size:15.5px}
+.box a{color:var(--navy); font-weight:700}
+.box.warn{background:var(--warn-bg); border-color:var(--warn)} .box.warn h3{color:var(--warn)}
+.part{font-size:clamp(19px,4.6vw,22px); color:var(--navy); margin:30px 0 4px; line-height:1.45}
+.part-lead{font-size:15.5px; color:var(--sub); margin:0 0 12px}
+
+.reset{font:inherit; font-size:15px; font-weight:700; color:var(--navy); background:var(--navy-soft); border:none; border-radius:8px; padding:8px 14px; min-height:44px; cursor:pointer; margin-top:4px}
+.foot{margin-top:24px; font-size:14.5px; color:var(--sub); border-top:1px solid var(--line); padding-top:14px}
+.foot a{color:var(--navy); word-break:break-all}
+.foot .credit{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); text-align:center; font-size:14px; font-weight:700; color:var(--ink)}
+@media (max-width:480px){ .row2{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .res,.item{animation:none} }
+</style>
+<script>
+/* URLの後ろの ?… は付けず、ページの場所だけで数える（同じページが別々に数えられないように） */
+window.goatcounter = {path: function () { return location.pathname; }};
+</script>
+<script data-goatcounter="https://liber-seiho.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<script>
+/* ツールで結果が出たときに1回だけ「利用/ツール名」を数える。入力した内容は送らない */
+window.gcUse = function (name) {
+  window.gcUse.done = window.gcUse.done || {};
+  if (window.gcUse.done[name]) return;
+  window.gcUse.done[name] = true;
+  var tries = 0;
+  (function send() {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({path: '利用/' + name, title: name, event: true});
+    } else if (tries++ < 20) {
+      setTimeout(send, 500);
+    }
+  })();
+};
+</script>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="mincho">家庭訪問しらべ</h1>
+  <p class="lead">今の暮らし方と、知りたいことを選ぶと、ケースワーカーの家庭訪問について<b>国の通知と生活保護法にどう書いてあるか</b>を、原文つきで確かめられます。</p>
+  <div class="for-who"><b>このツールは、こういう方へ</b>
+    <ul><li>申請して、「家に来る」と聞いて不安な方</li>
+    <li>受けていて、訪問の回数が多い・少ないと感じている方</li>
+    <li>訪問を断りたい日がある方</li></ul></div>
+
+  <div class="step" id="s1">
+    <h2><span class="n">1</span>今のあなたは</h2>
+    <select id="grp" aria-label="今のあなた"><option value="">選んでください</option></select>
+  </div>
+  <div class="step off" id="s2">
+    <h2><span class="n">2</span>知りたいことは</h2>
+    <select id="sit" disabled aria-label="知りたいこと"><option value="">選んでください</option></select>
+  </div>
+  <div id="result" aria-live="polite"><div class="guide">上で<b>今のあなた</b>と<b>知りたいこと</b>を選ぶと、ここに<br><b>国の決まりの答え</b>と<b>原文</b>が出ます。</div></div>
+
+  <div class="foot">
+    <p>この結果は、厚生労働省の「生活保護実施要領等」（2026年4月施行）と生活保護法から、該当する部分をそのまま引用して並べたものです。訪問の回数や中身は、福祉事務所ごとの計画や個別の事情によって違います。選んだ内容はこの画面の中だけで処理していて、どこにも送信していません。ページが開かれた回数と結果が出た回数だけは、Cookieを使わず、個人を特定しない方法で数えています。</p>
+    <p>引用は原文のままです。「やさしく言うと」と「私の場合」は私の言葉です。このツールは福祉事務所や担当の方を責めるものではありません。</p>
+    <p>根拠: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">厚労省「生活保護実施要領等」2026年4月施行（局長通知 第12・課長通知 問（第12の1））</a> ／ <a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法 第28条（e-Gov）</a></p>
+    <p>くわしい説明は → <a href="houmon-setsumei.html">ケースワーカーは部屋の何を見る？</a></p>
+    <p>確認日: 2026年12月6日 ／ 個人が作ったもので、行政の公式ツールではありません。法律上の助言でもありません。</p>
+    <p class="credit">作成：<a href="https://www.youtube.com/channel/UCHLF5SOHCHcA-tiVJWGGshA" target="_blank" rel="noopener">リベル_Liber</a>（YouTubeチャンネル）</p>
+  </div>
+</main>
+
+<script>
+const DATA = {"source":{"yoryo":{"label":"厚労省「2026（令和8）年4月1日施行 生活保護実施要領等」","url":"https://www.mhlw.go.jp/content/001677054.pdf","file":"data/jisshi_yoryo_r8_source.pdf"},"law":{"label":"生活保護法（e-Gov法令検索）","url":"https://laws.e-gov.go.jp/law/325AC0000000144","file":"data/yatte_law.json"}},"quotes":{"keikaku":{"src":"局長通知 第12の1","doc":"yoryo","text":"世帯の状況に応じ、訪問を行うこと。訪問の実施にあたっては、訪問時の訪問調査目的を明確にし、それを踏まえ、年間訪問計画を策定のうえ行うこと。"},"shinsei":{"src":"局長通知 第12の1の(1) 申請時等の訪問","doc":"yoryo","text":"保護の開始又は変更の申請等のあった場合は、申請書等を受理した日から１週間以内に訪問し、実地に調査すること。"},"nenkai":{"src":"局長通知 第12の1の(2)のア","doc":"yoryo","text":"世帯の状況に応じて必要な回数を訪問することとし、少なくとも１年に２回以上訪問すること。"},"gh":{"src":"局長通知 第12の1の(2)のア","doc":"yoryo","text":"認知症対応型共同生活介護（グループホーム）等を利用しており、施設管理者等により日常的に生活実態が把握され、その状況が福祉事務所に報告されている世帯については、入院入所者と同様に１年に１回以上訪問することとして差し支えない。"},"nyuin":{"src":"局長通知 第12の1の(2)のエの(ア)","doc":"yoryo","text":"入院している患者については、少なくとも１年に１回以上、本人及び担当主治医等に面接して、その病状等を確認すること。"},"nyusho":{"src":"局長通知 第12の1の(2)のエの(イ)","doc":"yoryo","text":"生活扶助を目的とする施設若しくは介護施設に入所している者又は保護施設通所事業を利用している者については、１年に１回以上訪問すること。"},"rinji":{"src":"局長通知 第12の1の(3) 臨時訪問","doc":"yoryo","text":"次に掲げる場合については、臨時訪問を行うこと。ア申請により保護の変更を行う場合イ生業扶助により就労助成を行った場合ウ水道設備、電灯設備又は家屋補修に要する経費を認定した場合（事後確認）エ保護が停止されている場合"},"mokuteki":{"src":"課長通知 問（第12の1）の答え","doc":"yoryo","text":"訪問調査については、①生活状況の把握、②保護の要否及び程度の確認、③自立助長のための助言指導などを目的として実施することが考えられる"},"kijun_q":{"src":"課長通知 問（第12の1）","doc":"yoryo","text":"実施機関において、被保護世帯の世帯類型や助言指導の必要性等に応じた統一的な訪問基準を作成し、それに基づいて訪問計画を策定することとして差しつかえないか。"},"kijun_a":{"src":"課長通知 問（第12の1）の答え","doc":"yoryo","text":"これらの訪問目的を達成するために考慮された訪問基準であれば、お見込みのとおり取り扱って差しつかえない。"},"chiiki":{"src":"局長通知 第12の1の(2)のウの(エ)","doc":"yoryo","text":"地域の実情等を踏まえつつ、各福祉事務所において必要十分な訪問調査を実施すること。"},"sodan":{"src":"局長通知 第12の1の(2)のイ","doc":"yoryo","text":"被保護者から相談の求めがあった場合等には必要に応じて訪問を行うこととし、常日頃から被保護者との信頼関係の構築に努めること。"},"law28_1":{"src":"生活保護法 第28条第1項","doc":"law","article":"28","para":0,"text":"要保護者の資産及び収入の状況、健康状態その他の事項を調査するために、厚生労働省令で定めるところにより、当該要保護者に対して、報告を求め、若しくは当該職員に、当該要保護者の居住の場所に立ち入り、これらの事項を調査させ"},"law28_3":{"src":"生活保護法 第28条第3項","doc":"law","article":"28","para":2,"text":"第一項の規定によつて立入調査を行う当該職員は、厚生労働省令の定めるところにより、その身分を示す証票を携帯し、かつ、関係人の請求があるときは、これを提示しなければならない。"},"law28_4":{"src":"生活保護法 第28条第4項","doc":"law","article":"28","para":3,"text":"第一項の規定による立入調査の権限は、犯罪捜査のために認められたものと解してはならない。"},"law28_5":{"src":"生活保護法 第28条第5項","doc":"law","article":"28","para":4,"text":"保護の実施機関は、要保護者が第一項の規定による報告をせず、若しくは虚偽の報告をし、若しくは立入調査を拒み、妨げ、若しくは忌避し、又は医師若しくは歯科医師の検診を受けるべき旨の命令に従わないときは、保護の開始若しくは変更の申請を却下し、又は保護の変更、停止若しくは廃止をすることができる。"},"law4_2":{"src":"生活保護法 第4条第2項","doc":"law","article":"4","para":1,"text":"民法（明治二十九年法律第八十九号）に定める扶養義務者の扶養及び他の法律に定める扶助は、すべてこの法律による保護に優先して行われるものとする。"}}};
+const Q = DATA.quotes;
+const SRC = {yoryo: DATA.source.yoryo.url, law: DATA.source.law.url};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const KURASHI = [
+  {k:'shinsei', name:'申請した（まだ決まっていない）'},
+  {k:'jitaku',  name:'受けている（自宅で暮らしている）'},
+  {k:'gh',      name:'受けている（グループホーム・有料老人ホームなど）'},
+  {k:'nyuin',   name:'受けている（入院している）'},
+  {k:'nyusho',  name:'受けている（介護施設などに入所している）'},
+];
+const SHIRITAI = [
+  {k:'kaisu',    name:'いつ・何回来る？'},
+  {k:'nani',     name:'何を見られる・聞かれる？'},
+  {k:'konai',    name:'来ない・少ない（多い）のはおかしい？'},
+  {k:'honmono',  name:'来た人が本当に職員か不安'},
+  {k:'kotowaru', name:'訪問を断ったらどうなる？'},
+  {k:'henko',    name:'保護の変更を申請したら、来る？', only:'uke'},
+];
+const FREQ = {
+  shinsei:{head:'申請から1週間以内に1回', q:['shinsei'], say:'申請書を受け取った日から1週間以内に、家に来て調べることになっています。決まるまでの間の1回です。'},
+  jitaku: {head:'少なくとも年2回以上', q:['nenkai','rinji'], say:'自宅で暮らしている人は、世帯の事情に合わせた回数で、少なくとも年2回以上。これは下限で、実際の回数は福祉事務所の計画で決まります。変更の申請などのときは、別に臨時の訪問があります。'},
+  gh:     {head:'年1回以上', q:['gh','rinji'], say:'施設の人がふだんの暮らしを把握していて、福祉事務所に報告している場合は、年1回以上でよいとされています。'},
+  nyuin:  {head:'年1回以上（本人と主治医に会う）', q:['nyuin'], say:'入院している人は、少なくとも年1回以上、本人と主治医などに会って、病状などを確かめることになっています。'},
+  nyusho: {head:'年1回以上', q:['nyusho'], say:'介護施設などに入所している人は、年1回以上の訪問です。'},
+};
+
+const grp = $('grp'), sit = $('sit');
+KURASHI.forEach(g => grp.add(new Option(g.name, g.k)));
+grp.addEventListener('change', () => {
+  sit.innerHTML = '<option value="">選んでください</option>';
+  SHIRITAI.filter(s => !s.only || grp.value !== 'shinsei').forEach(s => sit.add(new Option(s.name, s.k)));
+  sit.disabled = !grp.value;
+  $('s2').classList.toggle('off', !grp.value);
+  $('s1').classList.toggle('done', !!grp.value);
+  paint();
+});
+sit.addEventListener('change', paint);
+
+function answer(g, s) {
+  const f = FREQ[g];
+  if (s === 'kaisu') return {cls:'ok', head:f.head, say:f.say, q:f.q, go:['なぜ人によって回数が違うのか','houmon-setsumei.html']};
+  if (s === 'nani') return {cls:'ok', head:'暮らしの様子・保護が要るか・自立への助言',
+    say:'国が挙げる目的は、①暮らしの様子をつかむ ②保護が要るか、どれだけ要るかを確かめる ③自立に向けて助言する、の3つ。法律では「資産と収入の状況、健康状態その他」を調べるとされています。',
+    me:'私の申請のときは、2人で来て、部屋を物色されることはなく、通帳の出入り・申請の直前に買ったパソコンの理由・体調と働く意思・家族のことを聞かれて、およそ1時間でした。',
+    q:['mokuteki','law28_1'], go:['テレビ・パソコン・家具は持っていてよい？（貯金の境目）','chokin-setsumei.html']};
+  if (s === 'konai') {
+    if (g === 'shinsei') return {cls:'mid', head:'申請からの1週間が目安', say:'申請のあとは、1週間以内に訪問することになっています。過ぎても連絡がないときは、福祉事務所に問い合わせてみてください（これは私の考えです）。', q:['shinsei']};
+    return {cls:'mid', head:'国が決めているのは下限まで。回数は福祉事務所ごと', say:'訪問の基準や計画は、福祉事務所ごとに作ってよいとされています。だから地域や担当者で回数が違います。困ったときは、こちらから来てもらうよう頼むこともできます。',
+      me:'私の家に来たのは、申請のときの1回だけ。決まってから家庭訪問は一度もありません。理由は分かりません。', q:['kijun_q','kijun_a','chiiki','sodan'], go:['くわしい説明（人によってバラバラなのは、なぜ？）','houmon-setsumei.html']};
+  }
+  if (s === 'honmono') return {cls:'ok', head:'身分証を見せてもらえる', say:'家に入って調べる職員は、身分を示す証票を持っていて、求められたら見せる決まりです。犯罪の捜査のための立ち入りでもありません。', q:['law28_3','law28_4']};
+  if (s === 'kotowaru') return {cls:'mid', head:'拒み続けると、保護が止まることもある', say:'立ち入りの調査を拒むと、申請の却下や、保護の変更・停止・廃止をすることが「できる」とされています。必ずそうなるわけではありませんが、都合が悪い日は、断るより日にちを変えられないか相談する方が安全です（これは私の考えです）。', q:['law28_5'], go:['やってはいけないこと5つ','yatte-setsumei.html']};
+  if (s === 'henko') return {cls:'ok', head:'変更の申請のあと、1週間以内に来る', say:'保護の変更の申請をしたときも、1週間以内に訪問して調べることになっています。変更を決めたときなどには臨時の訪問もあります。', q:['shinsei','rinji']};
+}
+
+function paint() {
+  const out = $('result');
+  if (!grp.value || !sit.value || sit.disabled) {
+    out.innerHTML = '<div class="guide">上で<b>今のあなた</b>と<b>知りたいこと</b>を選ぶと、ここに<br><b>国の決まりの答え</b>と<b>原文</b>が出ます。</div>';
+    return;
+  }
+  const a = answer(grp.value, sit.value);
+  if (window.gcUse) gcUse('家庭訪問しらべ');
+  $('s2').classList.add('done');
+  out.innerHTML = `<div class="res">
+    <div class="verdict">
+      <div class="k">${esc(KURASHI.find(x => x.k === grp.value).name)}　／　${esc(SHIRITAI.find(x => x.k === sit.value).name)}</div>
+      <p class="amount" style="font-size:21px">${esc(a.head)}</p>
+    </div>
+    <div class="box"><h3>やさしく言うと</h3><p>${esc(a.say)}</p></div>
+    ${a.me ? `<div class="box warn"><h3>私の場合</h3><p>${esc(a.me)}</p></div>` : ''}
+    ${a.q.map(k => `<div class="item ${a.cls}">
+      <span class="tag">原文</span>
+      <p>「${esc(Q[k].text)}」</p>
+      <div class="q"><a href="${esc(SRC[Q[k].doc])}" target="_blank" rel="noopener">${esc(Q[k].src)}</a></div></div>`).join('')}
+    <div class="box"><h3>この結果を見るときの注意</h3><ul>
+      <li>実際の回数や聞かれることは、地域・担当者・世帯の事情で違います。</li>
+      <li>迷ったときは、担当のケースワーカーに聞くか、相談窓口で話を聞いてもらえます → <a href="sodan.html">相談窓口をさがす</a></li></ul></div>
+    ${a.go ? `<a class="go" href="${esc(a.go[1])}" style="display:inline-block;font-weight:700;color:var(--navy);margin:2px 0 10px">→ ${esc(a.go[0])}</a>` : ''}
+    <div><button class="reset" type="button" id="reset">最初からやり直す</button></div>
+  </div>`;
+  $('reset').addEventListener('click', () => {
+    grp.value = ''; sit.innerHTML = '<option value="">選んでください</option>'; sit.disabled = true;
+    $('s2').classList.add('off'); $('s1').classList.remove('done'); $('s2').classList.remove('done');
+    paint(); window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+}
+</script>
+<script src="hub-items.js"></script>
+<script src="related.js" defer></script>
+</body>
+</html>

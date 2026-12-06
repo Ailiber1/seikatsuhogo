@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ケースワーカーは部屋の何を見る？生活保護の家庭訪問</title>
+<meta name="description" content="生活保護のケースワーカーの家庭訪問で、何を確かめられるのか。いつ・何回来るのか。人によって違うのはなぜか。国の通知と生活保護法の原文と、生活保護3年目の私の体験で説明します">
+<style>
+:root{
+  /* 常に白基調。ダークモードには切り替えない */
+  --ground:#ffffff; --panel:#fafbfc; --ink:#242c36; --sub:#5f6a77;
+  --navy:#2b5d8f; --navy-soft:#eef3f8; --on-navy:#ffffff;
+  --ok:#2a7355; --ok-bg:#f1f7f4; --ng:#a4483c; --ng-bg:#fdf3f1;
+  --warn:#8a6420; --warn-bg:#fdf7ea; --line:#e2e7ec; --line-soft:#f0f3f6;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{background:var(--ground); color:var(--ink); margin:0;
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Meiryo",system-ui,sans-serif;
+  font-size:17px; line-height:1.8; -webkit-text-size-adjust:100%}
+.mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+.nb{display:inline-block}
+h1,.conclusion p,.ch h2,.for-who li,.cta,.card b{word-break:auto-phrase}
+.wrap{max-width:720px; margin:0 auto; padding:26px 16px 44px}
+h1{font-size:clamp(26px,6vw,36px); line-height:1.4; margin:0 0 12px; color:var(--navy); text-wrap:balance}
+h1 small{display:block; font-size:.55em; color:var(--sub); font-weight:600; margin-top:4px}
+.for-who{background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:12px 16px; margin-bottom:16px; font-size:16.5px}
+.for-who b{color:var(--navy)} .for-who ul{margin:4px 0 0; padding-left:1.2em}
+.conclusion{border:2px solid var(--navy); border-radius:14px; padding:16px; margin-bottom:10px; background:#fff}
+.conclusion .k{font-size:14.5px; font-weight:700; color:var(--sub)}
+.conclusion p{margin:4px 0 0; font-size:18px; font-weight:700; line-height:1.6}
+.conclusion b{color:var(--navy)}
+.cta{display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; color:var(--navy); background:var(--navy-soft); border-left:5px solid var(--navy); border-radius:0 11px 11px 0; padding:11px 14px; margin:12px 0 22px; font-weight:700; font-size:16.5px; min-height:48px}
+.cta span:last-child{flex:none}
+section.ch{margin:30px 0 8px}
+.ch h2{display:flex; align-items:center; gap:10px; font-size:clamp(19px,4.6vw,23px); line-height:1.45; margin:0 0 12px; color:var(--navy)}
+.ch h2 .b{flex:none; width:34px; height:34px; border-radius:50%; border:2px solid var(--navy); display:grid; place-items:center; font-size:16.5px; font-family:system-ui,sans-serif}
+.ch p{margin:0 0 12px}
+.ch a{color:var(--navy); font-weight:700}
+blockquote{margin:10px 0 4px; padding:10px 14px; background:var(--panel); border-left:4px solid var(--line); font-size:16px; border-radius:0 10px 10px 0}
+.src{font-size:14.5px; color:var(--sub); margin:0 0 8px} .src a{color:var(--navy); font-weight:400}
+.easy{background:var(--ok-bg); border-left:4px solid var(--ok); border-radius:0 10px 10px 0; padding:9px 14px; font-size:16.5px; margin:6px 0 12px}
+.easy b{color:var(--ok)}
+.me{background:var(--warn-bg); border-left:4px solid var(--warn); border-radius:0 10px 10px 0; padding:9px 14px; font-size:16.5px; margin:6px 0 12px}
+.me b{color:var(--warn)}
+.note{font-size:14.5px; color:var(--sub); margin:4px 0 12px}
+.caution{background:var(--warn-bg); border-left:5px solid var(--warn); border-radius:0 11px 11px 0; padding:10px 14px; margin:8px 0 12px}
+.caution b{color:var(--warn)}
+.card{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; background:#fff}
+.card .mk{flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:14px}
+.card .mk.y{background:var(--ok-bg); color:var(--ok)} .card .mk.q{background:var(--warn-bg); color:var(--warn)}
+.card b{display:block; font-size:16.5px} .card small{color:var(--sub); font-size:14.5px; line-height:1.55; display:block}
+.sum h3{font-size:16px; margin:14px 0 6px; color:var(--navy)}
+.fade{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+.fade.in{opacity:1; transform:none}
+.foot{margin-top:28px; font-size:14.5px; color:var(--sub); border-top:1px solid var(--line); padding-top:14px}
+.foot h3{font-size:15px; color:var(--ink); margin:12px 0 4px}
+.foot ul{margin:0; padding-left:1.2em} .foot a{color:var(--navy); word-break:break-all}
+.foot .credit{margin-top:14px; padding-top:12px; border-top:1px solid var(--line); text-align:center; font-size:14px; font-weight:700; color:var(--ink)}
+@media (prefers-reduced-motion:reduce){ .fade{opacity:1; transform:none; transition:none} }
+</style>
+<style>
+/* この資料専用の追加 */
+.flow{border:1.5px solid var(--navy); border-radius:14px; padding:12px; background:#fff; margin:8px 0 12px}
+.flow svg{display:block; width:100%; max-width:420px; height:auto; margin:0 auto}
+.match{display:grid; gap:8px; margin:8px 0 12px}
+.match .row{display:grid; grid-template-columns:7.2em 1fr; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
+.match .row .l{background:var(--navy-soft); color:var(--navy); font-weight:800; font-size:15px; padding:10px 10px; display:flex; align-items:center; line-height:1.45}
+.match .row .r{padding:9px 12px; font-size:16px; line-height:1.6}
+.match .row .r small{display:block; color:var(--sub); font-size:13.5px}
+.ex3{display:grid; gap:8px; margin:10px 0 12px}
+.ex3 .ex{display:flex; gap:10px; align-items:flex-start; border-left:5px solid var(--navy); background:var(--navy-soft); border-radius:0 11px 11px 0; padding:10px 14px}
+.ex3 .ex .nn{flex:none; width:28px; height:28px; border-radius:50%; background:#fff; border:2px solid var(--navy); color:var(--navy); display:grid; place-items:center; font-weight:800; font-size:15px; font-family:system-ui,sans-serif}
+.ex3 .ex b{display:block; font-size:16.5px}
+.ex3 .ex small{display:block; font-size:14.5px; color:var(--sub); line-height:1.55}
+.freq{width:100%; border-collapse:collapse; font-size:15.5px; margin:6px 0 12px; background:#fff}
+.freq th,.freq td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.freq thead th{font-size:13.5px; color:var(--sub)}
+.freq td.r{white-space:nowrap; font-weight:800; color:var(--navy)}
+</style>
+<script>
+/* URLの後ろの ?… は付けず、ページの場所だけで数える（同じページが別々に数えられないように） */
+window.goatcounter = {path: function () { return location.pathname; }};
+</script>
+<script data-goatcounter="https://liber-seiho.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<script>
+/* ツールで結果が出たときに1回だけ「利用/ツール名」を数える。入力した内容は送らない */
+window.gcUse = function (name) {
+  window.gcUse.done = window.gcUse.done || {};
+  if (window.gcUse.done[name]) return;
+  window.gcUse.done[name] = true;
+  var tries = 0;
+  (function send() {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({path: '利用/' + name, title: name, event: true});
+    } else if (tries++ < 20) {
+      setTimeout(send, 500);
+    }
+  })();
+};
+</script>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="mincho"><span class="nb">ケースワーカーは</span><span class="nb">部屋の何を見る？</span><small><span class="nb">生活保護の家庭訪問の実態と、</span><span class="nb">国の決まり</span></small></h1>
+  <div class="for-who"><b>このページは、こういう方へ</b>
+    <ul><li>申請したら<span class="nb">「家に来る」と聞いて、</span><span class="nb">不安な方</span></li>
+    <li>受けていて、<span class="nb">訪問が多い・少ないと</span><span class="nb">感じている方</span></li>
+    <li>部屋を見られたら<span class="nb">困る物があるか、</span><span class="nb">気になる方</span></li></ul></div>
+
+  <div class="conclusion"><div class="k">結論</div>
+    <p>家庭訪問で国が決めている目的は、<b>暮らしの様子</b>・<b>保護が要るか、どれだけ要るか</b>・<b>自立への助言</b>の3つ。<br>私のときは、部屋を物色されることはなく、<b>通帳の出入り</b>と<b>大きな買い物の理由</b>、<b>体調と働く意思</b>、<b>家族のこと</b>を聞かれて、およそ1時間でした。<br>何回来るかは、国が<b>下限（年2回以上）</b>を決めているだけで、あとは<b>地域と担当者しだい</b>です。</p></div>
+  <div data-yt data-id="D_UIaM51CsU" data-title="【自宅訪問】生活保護の申請日から二日後に、ケースワーカーが訪問しにきました..." data-label="当時の訪問の動画（2024年5月）"></div>
+  <a class="cta" href="houmon.html"><span>自分の場合はいつ・何回？断ったら？を選んで確かめる（家庭訪問しらべ）</span><span>→</span></a>
+
+  <section class="ch fade">
+    <h2><span class="b">1</span>申請したら、1週間以内に家に来る</h2>
+    <p>申請すると、まずケースワーカーが家に来ます。国の通知は、こう決めています。</p>
+    <blockquote>保護の開始又は変更の申請等のあった場合は、申請書等を受理した日から１週間以内に訪問し、実地に調査すること。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第12の1の(1)</a>（厚労省 生活保護実施要領等 2026年4月施行）</p>
+    <div class="me"><b>私の場合：</b>2024年4月30日に申請して、<b>2日後</b>にケースワーカーが<b>2人</b>で来ました。家の中に入ってもらい、話はおよそ1時間。そして5月上旬に、生活保護が決まりました。申請の日のことは → <a href="chokin-setsumei.html">受けられる貯金の境目（私の申請）</a></div>
+    <div class="flow">
+      <svg viewBox="0 0 360 330" role="img" aria-label="申請から訪問、決定、その後の訪問までの流れ">
+        <rect x="70" y="6" width="220" height="44" rx="10" fill="#eef3f8" stroke="#2b5d8f" stroke-width="2"/>
+        <text x="180" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#2b5d8f">申請する</text>
+        <path d="M180 50 V78" stroke="#5f6a77" stroke-width="2"/><path d="M174 72 L180 80 L186 72" fill="none" stroke="#5f6a77" stroke-width="2"/>
+        <text x="196" y="70" font-size="13" fill="#5f6a77">1週間以内</text>
+        <rect x="70" y="82" width="220" height="44" rx="10" fill="#fff" stroke="#2b5d8f" stroke-width="2"/>
+        <text x="180" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#242c36">家に来て調べる</text>
+        <path d="M180 126 V154" stroke="#5f6a77" stroke-width="2"/><path d="M174 148 L180 156 L186 148" fill="none" stroke="#5f6a77" stroke-width="2"/>
+        <rect x="70" y="158" width="220" height="44" rx="10" fill="#eef3f8" stroke="#2b5d8f" stroke-width="2"/>
+        <text x="180" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="#2b5d8f">保護が決まる</text>
+        <path d="M180 202 V230" stroke="#5f6a77" stroke-width="2"/><path d="M174 224 L180 232 L186 224" fill="none" stroke="#5f6a77" stroke-width="2"/>
+        <rect x="20" y="236" width="320" height="86" rx="10" fill="#f1f7f4" stroke="#2a7355" stroke-width="2"/>
+        <text x="180" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#2a7355">そのあとの訪問</text>
+        <text x="180" y="287" text-anchor="middle" font-size="14.5" fill="#242c36">自宅なら、少なくとも年2回以上</text>
+        <text x="180" y="310" text-anchor="middle" font-size="14.5" fill="#242c36">＋ 変更の申請などのときの臨時の訪問</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">2</span>何のために来る？目的は3つ</h2>
+    <blockquote>訪問調査については、①生活状況の把握、②保護の要否及び程度の確認、③自立助長のための助言指導などを目的として実施することが考えられる</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第12の1）の答え</a></p>
+    <div class="ex3">
+      <div class="ex"><span class="nn">1</span><div><b>暮らしの様子を知る</b><small>どんな部屋で、どう暮らしているか</small></div></div>
+      <div class="ex"><span class="nn">2</span><div><b>保護が要るか、どれだけ要るかを確かめる</b><small>お金・持ち物・収入が、申請や届け出と合っているか</small></div></div>
+      <div class="ex"><span class="nn">3</span><div><b>自立に向けて助言する</b><small>体調や仕事の見通しを聞いて、次のことを一緒に考える</small></div></div>
+    </div>
+    <div class="easy"><b>やさしく言うと：</b>「悪いことをしていないか探しに来る」のではなく、<b>今の暮らしと、保護が必要な状態かを確かめに来る</b>、というのが国の書き方です。</div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">3</span>部屋の何を見る？法律の言葉と、私が聞かれたこと</h2>
+    <p>家に入って調べてよいことは、生活保護法に書かれています。</p>
+    <blockquote>要保護者の資産及び収入の状況、健康状態その他の事項を調査するために、厚生労働省令で定めるところにより、当該要保護者に対して、報告を求め、若しくは当該職員に、当該要保護者の居住の場所に立ち入り、これらの事項を調査させ</blockquote>
+    <p class="src">出典: <a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法 第28条第1項</a>（e-Gov法令検索）</p>
+    <p>法律の言葉と、私が実際に聞かれたことを並べると、こうなります。</p>
+    <div class="match">
+      <div class="row"><div class="l">資産と収入</div><div class="r">通帳の履歴を見ながら「この収入は何ですか」「このとき出ていったお金は、何に使いましたか」<small>動画 0:20</small></div></div>
+      <div class="row"><div class="l">資産と収入</div><div class="r">申請の直前に買った<b>動画編集用のパソコン</b>を、何のために買ったか。申請の窓口でも同じことを聞かれた<small>動画 0:51</small></div></div>
+      <div class="row"><div class="l">健康状態</div><div class="r">病気が治りそうか、働く意思があるか<small>動画 2:08</small></div></div>
+      <div class="row"><div class="l">その他（家族）</div><div class="r">家族構成、家族との仲や連絡、家族が今何をしているか<small>動画 5:25</small></div></div>
+    </div>
+    <div class="me"><b>私の場合：</b>部屋はロフト付きのワンルーム。<b>ロフトの上を調べられたり、物を探られたりはしませんでした</b>（動画 2:21）。パソコンは「自立するための動画編集に使う」と説明して、一筆書き、それで問題ありませんでした。</div>
+    <p>家族のことを聞かれるのは、法律で「家族の支え」が保護より先とされているからです。</p>
+    <blockquote>民法（明治二十九年法律第八十九号）に定める扶養義務者の扶養及び他の法律に定める扶助は、すべてこの法律による保護に優先して行われるものとする。</blockquote>
+    <p class="src">出典: <a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法 第4条第2項</a>　家族への連絡の扱いは → <a href="fuyo.html">申請すると家族に通知は？</a></p>
+    <div class="easy"><b>やさしく言うと：</b>見られるのは、部屋のすみずみより<b>お金の出入りと、持っている物が保護の決まりに合うか</b>。テレビ・パソコン・家具などを持っていてよいかの国の基準は → <a href="chokin-setsumei.html">受けられる貯金の境目（持ち物ごとの答え）</a>　車は → <a href="kuruma-setsumei.html">生活保護でも、車は持てる？</a></div>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">4</span>受けてからは、何回来る？</h2>
+    <blockquote>世帯の状況に応じて必要な回数を訪問することとし、少なくとも１年に２回以上訪問すること。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第12の1の(2)のア</a></p>
+    <table class="freq">
+      <thead><tr><th>暮らし方</th><th>国の決まり</th></tr></thead>
+      <tbody>
+        <tr><td>自宅で暮らしている</td><td class="r">年2回以上</td></tr>
+        <tr><td>グループホーム・有料老人ホームなどで、施設が暮らしを把握して福祉事務所に報告している</td><td class="r">年1回以上</td></tr>
+        <tr><td>入院している（本人と主治医に会う）</td><td class="r">年1回以上</td></tr>
+        <tr><td>介護施設などに入所している</td><td class="r">年1回以上</td></tr>
+      </tbody>
+    </table>
+    <p>決まった回数とは別に、次のようなときは<b>臨時の訪問</b>があります。</p>
+    <blockquote>次に掲げる場合については、臨時訪問を行うこと。ア申請により保護の変更を行う場合イ生業扶助により就労助成を行った場合ウ水道設備、電灯設備又は家屋補修に要する経費を認定した場合（事後確認）エ保護が停止されている場合</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第12の1の(3)</a>（このあと「オ その他指導若しくは、助成又は調査の必要のある場合」と続きます）</p>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">5</span>人によってバラバラなのは、なぜ？</h2>
+    <p>リスナーさんのコメントを見ていると、訪問は<b>住んでいる地域や担当者によって、全くバラバラ</b>でした。国の通知を読むと、理由が見えてきます。</p>
+    <blockquote>世帯の状況に応じ、訪問を行うこと。訪問の実施にあたっては、訪問時の訪問調査目的を明確にし、それを踏まえ、年間訪問計画を策定のうえ行うこと。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第12の1</a></p>
+    <p>そして、訪問の基準を福祉事務所ごとに作ってよいか、という問いには、こう答えています。</p>
+    <blockquote>実施機関において、被保護世帯の世帯類型や助言指導の必要性等に応じた統一的な訪問基準を作成し、それに基づいて訪問計画を策定することとして差しつかえないか。</blockquote>
+    <blockquote>これらの訪問目的を達成するために考慮された訪問基準であれば、お見込みのとおり取り扱って差しつかえない。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">課長通知 問（第12の1）</a>の問いと答え</p>
+    <blockquote>地域の実情等を踏まえつつ、各福祉事務所において必要十分な訪問調査を実施すること。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第12の1の(2)のウの(エ)</a></p>
+    <div class="easy"><b>やさしく言うと：</b>国が決めているのは「少なくとも年2回」という<b>下限</b>と目的まで。何回・どんな形で来るかは、<b>世帯の事情と、福祉事務所の計画</b>で決まります。だから地域や担当者で違って当たり前、という作りです。</div>
+    <div class="me"><b>私の場合：</b>家に来たのは、申請のときの1回だけ。決まってから今まで、家庭訪問は一度もありません。ケースワーカーと話すときは、私が窓口に行っています。なぜ家に来ないのかは、分かりません。</div>
+    <p>なお、困ったときは、こちらから来てもらうよう頼むこともできます。</p>
+    <blockquote>被保護者から相談の求めがあった場合等には必要に応じて訪問を行うこととし、常日頃から被保護者との信頼関係の構築に努めること。</blockquote>
+    <p class="src">出典: <a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">局長通知 第12の1の(2)のイ</a></p>
+  </section>
+
+  <section class="ch fade">
+    <h2><span class="b">6</span>来た人が不安なとき・断りたいとき</h2>
+    <p>家に入って調べる職員は、身分証を持っていて、求めれば見せる決まりです。</p>
+    <blockquote>第一項の規定によつて立入調査を行う当該職員は、厚生労働省令の定めるところにより、その身分を示す証票を携帯し、かつ、関係人の請求があるときは、これを提示しなければならない。</blockquote>
+    <blockquote>第一項の規定による立入調査の権限は、犯罪捜査のために認められたものと解してはならない。</blockquote>
+    <p class="src">出典: <a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法 第28条第3項・第4項</a></p>
+    <div class="caution"><b>ただし、断り続けると危険です。</b>
+      <blockquote style="margin-top:6px">保護の実施機関は、要保護者が第一項の規定による報告をせず、若しくは虚偽の報告をし、若しくは立入調査を拒み、妨げ、若しくは忌避し、又は医師若しくは歯科医師の検診を受けるべき旨の命令に従わないときは、保護の開始若しくは変更の申請を却下し、又は保護の変更、停止若しくは廃止をすることができる。</blockquote>
+      <p class="note" style="margin:6px 0 0">出典: 生活保護法 第28条第5項。「することができる」なので、必ずそうなるわけではありません。都合が悪い日は、断るのではなく<b>日にちを変えられないか相談する</b>方が安全です（これは私の考えで、国の原文ではありません）。指導に従わないときの話は → <a href="yatte-setsumei.html">やってはいけないこと5つ</a></p></div>
+  </section>
+  <a class="cta" href="houmon.html"><span>自分の暮らし方を選ぶと、いつ・何回・何を確かめられるかが分かる（家庭訪問しらべ）</span><span>→</span></a>
+
+  <section class="ch sum fade">
+    <h2><span class="b">✓</span>まとめ</h2>
+    <h3>分かっていること</h3>
+    <div class="card"><span class="mk y">✓</span><div><b>申請したら、1週間以内に家に来る</b><small>家の中を見て、お金の出入り・体調・家族のことを確かめる</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>受けてからは、自宅なら年2回以上が下限</b><small>入院・施設などは年1回以上。変更の申請などのときは臨時の訪問</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>回数や中身は、福祉事務所ごとに決めてよい</b><small>だから地域や担当者で違う</small></div></div>
+    <div class="card"><span class="mk y">✓</span><div><b>職員は身分証を見せる決まり。拒み続けると保護が止まることもある</b><small>都合が悪いときは日程の相談を</small></div></div>
+    <h3>まだ分からないこと</h3>
+    <div class="card"><span class="mk q">？</span><div><b>自分の地域の訪問の基準</b><small>福祉事務所が決めている。気になるときは担当者に聞く</small></div></div>
+    <div class="card"><span class="mk q">？</span><div><b>私の家に来ない理由</b><small>国の下限と違う理由は、私には分かりません</small></div></div>
+  </section>
+
+  <div class="foot">
+    <h3>根拠資料</h3>
+    <ul>
+      <li><a href="https://www.mhlw.go.jp/content/001677054.pdf" target="_blank" rel="noopener">厚労省「2026（令和8）年4月1日施行 生活保護実施要領等」</a>：局長通知 第12の1（訪問調査）・課長通知 問（第12の1）。※資料に「未定稿」の注記あり</li>
+      <li><a href="https://laws.e-gov.go.jp/law/325AC0000000144" target="_blank" rel="noopener">生活保護法（e-Gov法令検索）</a>：第4条第2項・第28条</li>
+      <li>私の体験：<a href="https://www.youtube.com/watch?v=D_UIaM51CsU" target="_blank" rel="noopener">「【自宅訪問】生活保護の申請日から二日後に、ケースワーカーが訪問しにきました...」</a>（2024年5月21日公開）</li>
+    </ul>
+    <h3>読むときの注意</h3>
+    <ul>
+      <li>確認日: 2026年12月6日。引用は原文のままです。「やさしく言うと」「私の場合」は私の言葉です</li>
+      <li>「私の場合」は、長崎市でひとり暮らしの私1人の体験です。地域や担当者で違います</li>
+      <li>リスナーさんの声は、コメントを読んだ私の受け止めで、数えた結果ではありません</li>
+      <li>個人が作ったもので、行政の公式資料ではありません。個別の判断は、福祉事務所で確かめてください</li>
+    </ul>
+    <p class="credit">作成：<a href="https://www.youtube.com/channel/UCHLF5SOHCHcA-tiVJWGGshA" target="_blank" rel="noopener">リベル_Liber</a>（YouTubeチャンネル）</p>
+  </div>
+</main>
+
+<script>
+// スクロールで表示（スマホで縦に長い要素も出るように threshold:0）
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+}), {threshold: 0, rootMargin: '0px 0px -12% 0px'});
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+<script src="hub-items.js"></script>
+<script src="related.js" defer></script>
+<script src="video-embed.js" defer></script>
+</body>
+</html>
